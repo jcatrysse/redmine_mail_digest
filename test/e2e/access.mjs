@@ -33,30 +33,35 @@ for (const css of ['a.icon-add', 'a.icon-edit', '.icon-lock', '.icon-del']) {
   if (!drawn) t.problems.push(`manager, settings tab: ${css} has no icon`);
 }
 await t.shot('tab-manager', 'manager: the Digest rules tab with New, Run history, Edit, Disable, Delete, each with its icon');
+// the old list address, still in bookmarks, leads to the tab
 await t.go(`/projects/${P}/digest_rules`);
-await t.shot('index-manager', 'manager: the rule list page with the New digest rule link');
+if (!new URL(t.page.url()).pathname.endsWith('/settings/digest_rules')) t.problems.push(`manager: the list address led to ${t.page.url()}`);
 
-// viewer: view_digest_rules alone does not open the project settings (Redmine
-// needs a settings permission), so the project menu entry leads to the list.
+// viewer: view_digest_rules alone opens the project settings with the Digest
+// Rules tab and nothing else, reached through Settings in the project menu.
 await t.login('viewer');
-await t.go(`/projects/${P}/settings/digest_rules`, { status: 403 });
 await t.go(`/projects/${P}`);
-const menuEntry = t.page.locator('#main-menu a.issue-digest-rules');
-if (!(await menuEntry.count())) t.problems.push('viewer: no Digest Rules entry in the project menu');
-await menuEntry.click();
+if (await t.page.locator('#main-menu a.issue-digest-rules').count()) t.problems.push('viewer: Digest Rules entry in the project menu');
+await t.page.locator('#main-menu a.settings').click();
 await t.settle();
-t.check('viewer menu entry');
-if (!new URL(t.page.url()).pathname.endsWith(`/projects/${P}/digest_rules`)) t.problems.push(`viewer: menu entry led to ${t.page.url()}`);
-if (!(await t.page.locator('#main-menu a.issue-digest-rules.selected').count())) t.problems.push('viewer: menu entry not selected on the rule list');
+t.check('viewer settings menu');
+const viewerTabs = await t.page.locator('.tabs a[id^=tab-]').evaluateAll(els => els.map(e => e.id));
+if (viewerTabs.join() !== 'tab-digest_rules') t.problems.push(`viewer: settings tabs ${viewerTabs.join(', ')}`);
+if (!(await t.page.locator('#main-menu a.settings.selected').count())) t.problems.push('viewer: Settings not selected on the tab');
 if (await t.page.locator('a.icon-add, a.icon-edit, .icon-lock, .icon-del').count()) {
   t.problems.push('viewer: manage links shown without manage_digest_rules');
 }
-await t.shot('index-viewer', 'viewer (view only): "Digest Rules" in the project menu opens the rule list; Run history only, no New/Edit/Disable/Delete');
-await t.go(`/projects/${P}/digest_rules/${ruleId}`);
+await t.shot('tab-viewer', 'viewer (view only): Settings in the project menu opens the settings with only the Digest Rules tab; Run history only, no New/Edit/Disable/Delete');
+await t.page.locator('#digest-rules-settings a', { hasText: 'E2E access rule' }).click();
+await t.settle();
+t.check('viewer rule page');
 if (await t.page.locator('a.icon-test, a.icon-edit').count()) t.problems.push('viewer: preview/edit shown on the rule page');
-const back = await t.page.locator('p.back-url a').getAttribute('href');
-if (back !== `/projects/${P}/digest_rules`) t.problems.push(`viewer: back link to ${back}`);
-await t.shot('show-viewer', 'viewer: the rule page without Preview, Edit, Disable or Delete; the back link leads to the rule list');
+if (!(await t.page.locator('#main-menu a.settings.selected').count())) t.problems.push('viewer: Settings not selected on the rule page');
+await t.shot('show-viewer', 'viewer: the rule page without Preview, Edit, Disable or Delete; the back link leads to the settings tab');
+await t.page.locator('p.back-url a').click();
+await t.settle();
+t.check('viewer back link');
+if (!new URL(t.page.url()).pathname.endsWith('/settings/digest_rules')) t.problems.push(`viewer: back link led to ${t.page.url()}`);
 await t.go(`/projects/${P}/digest_rules/new`, { status: 403 });
 await t.go(`/projects/${P}/digest_rules/${ruleId}/edit`, { status: 403 });
 await t.shot('new-refused-viewer', 'viewer: the new rule form is refused (403)');
@@ -98,7 +103,7 @@ t.check('digester enable');
 
 await t.login('reporter');
 await t.go(`/projects/${P}`);
-if (await t.page.locator('#main-menu a.issue-digest-rules').count()) t.problems.push('reporter: Digest Rules entry in the project menu');
+if (await t.page.locator('#main-menu a.settings').count()) t.problems.push('reporter: Settings in the project menu');
 await t.go(`/projects/${P}/settings`, { status: 403 });
 await t.go(`/projects/${P}/digest_rules`, { status: 403 });
 await t.shot('index-refused-reporter', 'reporter (no plugin permission): the rule list is refused (403)');

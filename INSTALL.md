@@ -266,7 +266,7 @@ rake task ignores rules belonging to projects with the module disabled.
 2. Check Redmine's mailer configuration (`config/configuration.yml`).
 3. Check the project recipients have email addresses and `view_issues`
    permission on the project.
-4. Inspect the run history: project menu → **Digest Rules** → click the
+4. Inspect the run history: **Settings → Digest Rules** → click the
    rule → **Run History** section.
 
 ### Wrong send time / timezone

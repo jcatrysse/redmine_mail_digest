@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class IssueDigestRulesController < ApplicationController
+  menu_item :settings
+
   before_action :find_project
   before_action :authorize
   before_action :find_rule, only: [:show, :edit, :update, :destroy, :enable, :disable, :preview]
@@ -8,8 +10,7 @@ class IssueDigestRulesController < ApplicationController
   helper IssueDigest::DigestRulesHelper
 
   def index
-    @rules = project_rules.order(:name)
-    @latest_runs = IssueDigest::RunLookup.latest_by_rule_id(@rules)
+    redirect_to settings_project_path(@project, tab: 'digest_rules')
   end
 
   SHOW_DEFAULT_LIMIT = 20

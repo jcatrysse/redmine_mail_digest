@@ -11,14 +11,14 @@
   delete) draw their icon with Redmine's SVG sprites on Redmine 6 and 7, where
   the `icon-*` background images are gone. Redmine 5.1 keeps the CSS icons.
 
-- **Digest Rules in the project menu** for users with *view digest rules*:
-  the project settings, where the tab lives, need a settings permission that
-  view-only users lack, so they had no way to the rules. The rule page's back
-  link leads them to the list.
-- *Manage digest rules* now opens the project settings (only the tabs the
-  role allows), as core does for *manage categories*: every save redirects to
-  the Digest Rules tab, which was a 403 for a role without another settings
-  permission.
+- *View digest rules* and *manage digest rules* now open the project settings
+  (only the tabs the role allows), as core does for *manage categories*:
+  view-only users had no way to the rules, and every save redirects to the
+  Digest Rules tab, which was a 403 for a role without another settings
+  permission. The rules live in that tab only: `/projects/<id>/digest_rules`
+  redirects to it, and the rule pages mark *Settings* in the project menu.
+- The Settings page of a closed project opens, with only what is readable
+  there: the Digest Rules, without actions, for users who may view them.
 - Switching the **e-mail address lookup** off now also stops mail to the
   addresses already stored on rules (before, it only hid the form field). The
   rule pages mark such addresses "not sent".

@@ -1,0 +1,128 @@
+# frozen_string_literal: true
+
+require_relative '../rails_helper'
+
+# The Digest Rules live in the project settings only. Either digest permission
+# opens Project > Settings, and nothing in it but the Digest Rules tab.
+RSpec.describe ProjectsController, type: :controller do
+  render_views
+
+  let(:project) { create(:project, is_public: false, name: 'Digest settings') }
+  let(:user) { create(:user) }
+  let!(:rule) { create(:issue_digest_rule, project: project, created_by: user, name: 'Weekly digest') }
+
+  before do
+    allow_any_instance_of(User).to receive(:deliver_security_notification)
+    project.enabled_modules.create!(name: 'issue_digest') unless project.module_enabled?(:issue_digest)
+    @request.session[:user_id] = user.id
+  end
+
+  def member_with(*permissions)
+    role = Role.create!(name: "Digest_#{SecureRandom.hex(4)}", permissions: permissions)
+    Member.create!(principal: user, project: project, roles: [role])
+  end
+
+  def page
+    Nokogiri::HTML(response.body)
+  end
+
+  def tab_ids
+    page.css('.tabs a[id^=tab-]').map { |a| a['id'] }
+  end
+
+  context 'with view_digest_rules alone' do
+    before { member_with(:view_digest_rules) }
+
+    it 'shows the Digest Rules tab and no other' do
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(response).to have_http_status(:ok)
+      expect(tab_ids).to eq(['tab-digest_rules'])
+      expect(page.css('.tab-content').map { |t| t['id'] }).to eq(['tab-content-digest_rules'])
+      expect(page.at_css('#digest-rules-settings').text).to include('Weekly digest')
+    end
+
+    it 'marks Settings and the tab as current, without a menu entry of its own' do
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(page.css('#main-menu a.selected').map { |a| a['class'] }).to eq(['settings selected'])
+      expect(page.at_css('#tab-digest_rules')['class']).to eq('selected')
+      expect(page.css('#main-menu a.issue-digest-rules')).to be_empty
+    end
+
+    it 'offers no action that needs manage_digest_rules' do
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(page.css('#digest-rules-settings .icon-time').size).to eq(1)
+      expect(page.css('#digest-rules-settings').css('.icon-add, .icon-edit, .icon-lock, .icon-del')).to be_empty
+    end
+
+    it 'does not open another tab by its name' do
+      %w[info members issues versions categories repositories boards activities].each do |tab|
+        get :settings, params: { id: project.identifier, tab: tab }
+        expect(tab_ids).to eq(['tab-digest_rules']), "tab=#{tab} shows #{tab_ids.inspect}"
+      end
+    end
+
+    it 'does not edit or update the project' do
+      get :settings, params: { id: project.identifier }
+      expect(response).to have_http_status(:ok)
+      get :edit, params: { id: project.identifier }
+      expect(response).to have_http_status(:forbidden)
+      patch :update, params: { id: project.identifier, project: { name: 'Changed' } }
+      expect(response).to have_http_status(:forbidden)
+      expect(project.reload.name).to eq('Digest settings')
+    end
+
+    it 'still shows the rules once the project is closed' do
+      project.close
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(response).to have_http_status(:ok)
+      expect(tab_ids).to eq(['tab-digest_rules'])
+      expect(page.at_css('#digest-rules-settings').text).to include('Weekly digest')
+    end
+
+    # Redmine opens the page here for core's own settings permissions too
+    # (manage_categories without issue tracking); it holds no tab.
+    it 'shows no rules with the module off' do
+      project.enabled_modules.where(name: 'issue_digest').destroy_all
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(response).to have_http_status(:ok)
+      expect(tab_ids).to eq([])
+      expect(page.at_css('#content p.nodata')).not_to be_nil
+      expect(response.body).not_to include('Weekly digest')
+    end
+  end
+
+  context 'with manage_digest_rules' do
+    before { member_with(:view_digest_rules, :manage_digest_rules) }
+
+    # Redmine 6+ dropped the icon-* background images: without an SVG sprite
+    # inside, the action links render without an icon.
+    it 'draws the action icons as SVG sprites' do
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(tab_ids).to eq(['tab-digest_rules'])
+      %w[icon-add icon-time icon-edit icon-lock icon-del].each do |css|
+        expect(page.css("#digest-rules-settings .#{css} svg use").size).to be >= 1, "no SVG icon in .#{css}"
+      end
+    end
+
+    it 'offers no action on the rules of a closed project' do
+      project.close
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(tab_ids).to eq(['tab-digest_rules'])
+      expect(page.css('#digest-rules-settings .icon-time').size).to eq(1)
+      expect(page.css('#digest-rules-settings').css('.icon-add, .icon-edit, .icon-lock, .icon-del')).to be_empty
+    end
+  end
+
+  # Redmine decides per action what a closed project allows, so view_digest_rules
+  # (read: true) opens this page there for every settings permission. The tabs
+  # still ask for their own permission, which a closed project refuses.
+  it 'shows a project manager no settings of a closed project' do
+    member_with(:edit_project, :manage_members, :manage_versions)
+    project.close
+    get :settings, params: { id: project.identifier }
+    expect(response).to have_http_status(:ok)
+    expect(tab_ids).to eq([])
+    patch :update, params: { id: project.identifier, project: { name: 'Changed' } }
+    expect(response).to have_http_status(:forbidden)
+  end
+end

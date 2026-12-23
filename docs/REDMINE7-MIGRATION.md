@@ -123,9 +123,8 @@ Browser baseline (production mode, PostgreSQL): smoke 15 screenshots, core 6, 0 
 | Function | How a user reaches it | Scenario | Screenshots |
 |---|---|---|---|
 | Plugin settings (max issues per mail, retention, e-mail address lookup) | Administration > Plugins > Configure | `settings.mjs` | `settings-form`, `-saved`, `-email-field-on`, `-refused` (non-admin 403), `-anonymous` (login) |
-| Project module + permissions `view_digest_rules` / `manage_digest_rules` | project Settings > Modules; Roles | `access.mjs` | `access-tab-manager`, `-tab-digester` (only the plugin permissions: settings page with just this tab), `-index-manager`, `-index-viewer`, `-show-viewer`, `-new-refused-viewer`, `-index-refused-reporter`, `-private-refused-outsider`, `-anonymous`, `-other-project-404`, `-module-off` |
-| Digest Rules tab in the project settings | Settings > Digest Rules | `access.mjs`, `rule_lifecycle.mjs` | `access-tab-manager`, `rule-lifecycle-created` |
-| Rule list, project menu entry "Digest Rules" | project menu (with `view_digest_rules`) | `access.mjs` | `access-index-viewer` (reached through the menu), `access-index-manager` |
+| Project module + permissions `view_digest_rules` / `manage_digest_rules` | project Settings > Modules; Roles | `access.mjs` | `access-tab-manager`, `-tab-digester` (only the plugin permissions: settings page with just this tab), `-tab-viewer`, `-show-viewer`, `-new-refused-viewer`, `-index-refused-reporter`, `-private-refused-outsider`, `-anonymous`, `-other-project-404`, `-module-off` |
+| Digest Rules tab in the project settings, the only rule list | Settings > Digest Rules (with `view_digest_rules`) | `access.mjs`, `rule_lifecycle.mjs` | `access-tab-manager`, `access-tab-viewer`, `rule-lifecycle-created` |
 | New rule / create, schedule fields per type, invalid input | New Digest Rule | `rule_lifecycle.mjs` | `rule-lifecycle-new-form`, `-form-every-n-hours`, `-invalid`, `-created` |
 | Show rule (details, formatted intro, run history) | rule name | `rule_lifecycle.mjs`, `digest_send.mjs` | `rule-lifecycle-show`, `digest-send-run-history` |
 | Edit / update, invalid update | Edit | `rule_lifecycle.mjs` | `rule-lifecycle-edit`, `-updated`, `-invalid-update` |
@@ -220,6 +219,11 @@ Answered 2026-10-06 ("1: advies volgen, 2 en 3 bouwen"):
 2. **Users with only `view_digest_rules`** reach the rules through a project menu entry
    "Digest Rules". Built in `ae10d0d`, together with `projects#settings` for
    `manage_digest_rules` so the redirects after a save work for every manager role.
+   Replaced 2026-12-23 by Jan's decision "only in the project settings":
+   `view_digest_rules` opens `projects#settings` too, the menu entry is gone, the rule
+   list page redirects to the settings tab. `view_digest_rules` stays `read: true`, so the
+   rules of a closed project stay readable; Redmine decides that per action, so it opens
+   the (empty) settings page of a closed project for the other settings permissions too.
 3. **E-mail address recipients with the lookup switched off** are no longer mailed; the rule
    pages mark them "not sent". Built in `1bf128c`. Addresses still reach only registered users
    who may see the project's issues, which for a public project includes non-members.
@@ -257,9 +261,9 @@ Actions the person doing the upgrade must take, or know about, for this plugin:
   reads the converted rows). Rehearsed on a copy of a 5.1 database with a form-saved rule:
   before 012 four rule pages 500, after 012 200 and the rule valid with a planned send.
   After the upgrade check: `RAILS_ENV=production bundle exec rails runner 'IssueDigestRule.find_each { |r| puts [r.id, r.valid?].inspect }'`.
-- Behaviour that changes for users: a "Digest Rules" entry in the project menu for roles with
-  *view digest rules*; roles with *manage digest rules* can open the project settings (only the
-  tabs their permissions allow); rules with e-mail address recipients stop mailing those
+- Behaviour that changes for users: roles with *view digest rules* or *manage digest rules* can
+  open the project settings (only the tabs their permissions allow), where the Digest Rules tab
+  is, read-only in a closed project; rules with e-mail address recipients stop mailing those
   addresses while "Allow email-address recipient lookup" is off in the plugin settings. Check
   that setting before the upgrade if rules use addresses.
 - **Check the existing rules**: the form bugs fixed here exist in the version GEOxyz runs today

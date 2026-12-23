@@ -68,21 +68,9 @@ RSpec.describe IssueDigestRulesController, type: :controller do
   end
 
   describe 'GET #index' do
-    it 'renders successfully' do
-      create(:issue_digest_rule, project: project, created_by: user)
+    it 'redirects to the Digest Rules settings tab, the only rule list' do
       get :index, params: { project_id: project.id }
-      expect(response).to have_http_status(:ok)
-    end
-
-    # Redmine 6+ dropped the icon-* background images: without an SVG sprite
-    # inside, the action links render without an icon.
-    it 'draws the action icons as SVG sprites' do
-      create(:issue_digest_rule, project: project, created_by: user, active: true)
-      get :index, params: { project_id: project.id }
-      doc = Nokogiri::HTML(response.body)
-      %w[icon-add icon-time icon-edit icon-lock icon-del].each do |css|
-        expect(doc.css(".#{css} svg use").size).to be >= 1, "no SVG icon in .#{css}"
-      end
+      expect(response).to redirect_to(settings_project_path(project, tab: 'digest_rules'))
     end
   end
 
@@ -504,9 +492,7 @@ RSpec.describe IssueDigestRulesController, type: :controller do
     end
   end
 
-  # The back link must lead to a page the user can open: the settings tab for
-  # managers (manage_digest_rules opens projects#settings), the rule list for
-  # users with view_digest_rules alone.
+  # The back link leads to the settings tab, which both digest permissions open.
   describe 'GET #show back link' do
     let!(:rule) { create(:issue_digest_rule, project: project, created_by: user) }
 
@@ -519,13 +505,21 @@ RSpec.describe IssueDigestRulesController, type: :controller do
       expect(back_href).to eq(settings_project_path(project, tab: 'digest_rules'))
     end
 
-    it 'leads view-only users to the rule list' do
+    it 'leads view-only users to the Digest Rules settings tab' do
       viewer = create(:user)
       Member.create!(project: project, user: viewer, roles: [non_manager_role])
       allow(controller).to receive(:find_current_user).and_return(viewer)
       allow(User).to receive(:current).and_return(viewer)
       get :show, params: { project_id: project.id, id: rule.id }
-      expect(back_href).to eq(project_issue_digest_rules_path(project))
+      expect(back_href).to eq(settings_project_path(project, tab: 'digest_rules'))
+    end
+
+    it 'marks Settings as the current menu item on every rule page' do
+      { show: { id: rule.id }, edit: { id: rule.id }, new: {} }.each do |action, params|
+        get action, params: params.merge(project_id: project.id)
+        selected = Nokogiri::HTML(response.body).css('#main-menu a.selected').map { |a| a['class'] }
+        expect(selected).to eq(['settings selected']), "#{action} marks #{selected.inspect}"
+      end
     end
   end
 
