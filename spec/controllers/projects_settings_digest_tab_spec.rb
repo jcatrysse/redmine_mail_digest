@@ -54,6 +54,16 @@ RSpec.describe ProjectsController, type: :controller do
       expect(page.css('#digest-rules-settings').css('.icon-add, .icon-edit, .icon-lock, .icon-del')).to be_empty
     end
 
+    # As core's lists: the name left, no nodata block inside a cell, and a
+    # scrollbar when the table is wider than the page.
+    it 'lists a rule that has not run yet readably' do
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(page.css('#digest-rules-settings td.name').map { |td| td.text.strip }).to eq(['Weekly digest'])
+      expect(page.at_css('#digest-rules-settings tbody').text).to include('No runs recorded yet')
+      expect(page.css('#digest-rules-settings table .nodata')).to be_empty
+      expect(page.css('#digest-rules-settings .autoscroll > table.list').size).to eq(1)
+    end
+
     it 'does not open another tab by its name' do
       %w[info members issues versions categories repositories boards activities].each do |tab|
         get :settings, params: { id: project.identifier, tab: tab }

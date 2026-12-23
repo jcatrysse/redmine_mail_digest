@@ -523,6 +523,17 @@ RSpec.describe IssueDigestRulesController, type: :controller do
     end
   end
 
+  describe 'browser title' do
+    it 'names the page' do
+      rule = create(:issue_digest_rule, project: project, created_by: user, name: 'Weekly digest')
+      titles = { show: { id: rule.id }, edit: { id: rule.id }, new: {} }.to_h do |action, params|
+        get action, params: params.merge(project_id: project.id)
+        [action, Nokogiri::HTML(response.body).at_css('title').text.split(' - ').first]
+      end
+      expect(titles).to eq(show: 'Weekly digest', edit: 'Edit Digest Rule', new: 'New Digest Rule')
+    end
+  end
+
   describe 'IDOR protection' do
     it 'returns 404 when accessing a rule from another project' do
       other_rule = create(:issue_digest_rule, project: other_project, created_by: user)

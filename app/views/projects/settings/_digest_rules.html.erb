@@ -16,6 +16,7 @@
   <% if rules.empty? %>
     <p class="nodata"><%= l(:text_no_digest_rules) %></p>
   <% else %>
+    <div class="autoscroll">
     <table class="list">
       <thead>
         <tr>
@@ -35,5 +36,6 @@
         <% end %>
       </tbody>
     </table>
+    </div>
   <% end %>
 </div>

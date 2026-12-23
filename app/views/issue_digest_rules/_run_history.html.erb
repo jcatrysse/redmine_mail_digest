@@ -1,6 +1,7 @@
 <% if runs.blank? %>
   <p class="nodata"><%= l(:text_no_runs_yet) %></p>
 <% else %>
+  <div class="autoscroll">
   <table class="list">
     <thead>
       <tr>
@@ -32,4 +33,5 @@
       <% end %>
     </tbody>
   </table>
+  </div>
 <% end %>

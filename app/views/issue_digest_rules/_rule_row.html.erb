@@ -1,5 +1,5 @@
 <tr class="<%= cycle('odd', 'even') %>">
-  <td>
+  <td class="name">
     <%= link_to rule.name, project_issue_digest_rule_path(@project, rule) %>
   </td>
   <td><%= schedule_description(rule) %></td>
@@ -9,7 +9,7 @@
     <% if latest_run %>
       <%= format_time(latest_run.started_at) %> <%= format_run_status(latest_run) %>
     <% else %>
-      <span class="nodata"><%= l(:text_no_runs_yet) %></span>
+      <%= l(:text_no_runs_yet) %>
     <% end %>
   </td>
   <td class="buttons">

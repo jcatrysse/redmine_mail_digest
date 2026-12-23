@@ -28,6 +28,12 @@
   first, Project > Settings answered HTTP 500.
 
 ### Fixed
+- Digest Rules list: "No runs recorded yet" was unreadable (a block-level
+  notice inside a table cell), and rule names are left-aligned as in Redmine's
+  own lists. The browser title of the rule pages names the page.
+- Digest Rules list and run history: a table wider than the page scrolls;
+  before, its last columns and buttons were cut off, on a phone and in longer
+  languages.
 - New rule form: with Redmine's default time zone unset, the timezone select
   preselected "(UTC-12:00) International Date Line West" instead of UTC (the
   default `UTC` matched no option; the select lists `Etc/UTC`). Saving the
