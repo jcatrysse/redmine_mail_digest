@@ -18,16 +18,6 @@ module IssueDigest
       'skipped'          => 'badge badge-inactive'
     }.freeze
 
-    DAY_OF_WEEK_KEYS = {
-      1 => :label_monday,
-      2 => :label_tuesday,
-      3 => :label_wednesday,
-      4 => :label_thursday,
-      5 => :label_friday,
-      6 => :label_saturday,
-      7 => :label_sunday
-    }.freeze
-
     def digest_rule_status_badge(rule)
       status = rule.status_label
       css    = STATUS_BADGE_CLASSES[status] || 'badge'
@@ -214,16 +204,15 @@ module IssueDigest
     end
 
     def day_of_week_options
-      DAY_OF_WEEK_KEYS.map { |d, key| [day_of_week_name(d), d] }
+      (1..7).map { |d| [day_of_week_name(d), d] }
     end
 
     def day_of_week_name(day)
       return '' if day.blank?
 
-      key = DAY_OF_WEEK_KEYS[day.to_i]
-      return day.to_s unless key
+      return day.to_s unless (1..7).cover?(day.to_i)
 
-      ::I18n.t(key, default: Date::DAYNAMES[day.to_i % 7])
+      day_name(day.to_i)
     end
 
     def filter_summary(rule)

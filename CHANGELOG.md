@@ -34,6 +34,8 @@
 - Digest Rules list and run history: a table wider than the page scrolls;
   before, its last columns and buttons were cut off, on a phone and in longer
   languages.
+- Weekdays in the schedule and in the rule form follow the user's language;
+  they were English in every language.
 - New rule form: with Redmine's default time zone unset, the timezone select
   preselected "(UTC-12:00) International Date Line West" instead of UTC (the
   default `UTC` matched no option; the select lists `Etc/UTC`). Saving the

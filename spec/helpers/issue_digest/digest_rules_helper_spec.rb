@@ -91,13 +91,18 @@ RSpec.describe IssueDigest::DigestRulesHelper, type: :helper do
 
   describe '#day_of_week_name' do
     it 'returns the English name for Monday (1)' do
-      # Redmine core l10n keys (label_monday etc.) are not loaded in plugin specs;
-      # the helper falls back to Date::DAYNAMES — verify that fallback here.
       expect(helper.day_of_week_name(1)).to eq('Monday')
     end
 
     it 'returns the English name for Sunday (7)' do
       expect(helper.day_of_week_name(7)).to eq('Sunday')
+    end
+
+    it 'returns the name in the current language' do
+      I18n.with_locale(:nl) do
+        expect(helper.day_of_week_name(1)).to eq('maandag')
+        expect(helper.day_of_week_name(7)).to eq('zondag')
+      end
     end
 
     it 'returns an empty string for a blank value' do
