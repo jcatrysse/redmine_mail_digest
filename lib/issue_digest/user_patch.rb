@@ -12,13 +12,13 @@ module IssueDigest
   module UserPatch
     def allowed_to?(action, context, options = {}, &block)
       super || (context.is_a?(Project) && project_settings_action?(action) &&
-                digest_rules_allowed?(context, &block))
+                digest_rules_allowed?(context, options, &block))
     end
 
     # Whether the user may see the digest rules of the project: with either
     # digest permission.
-    def digest_rules_allowed?(project, &block)
-      allowed_to?({ controller: 'issue_digest_rules', action: 'index' }, project, &block)
+    def digest_rules_allowed?(project, options = {}, &block)
+      allowed_to?({ controller: 'issue_digest_rules', action: 'index' }, project, options, &block)
     end
 
     private

@@ -85,6 +85,17 @@ RSpec.describe 'redmine_mail_digest registration' do
       expect(user.allowed_to?(settings_url, project.reload)).to be(true)
     end
 
+    it 'are asked for with the options of the caller' do
+      member_with(:view_digest_rules)
+      seen = []
+      user.define_singleton_method(:allowed_to?) do |action, context, options = {}, &block|
+        seen << [action[:controller], options]
+        super(action, context, options, &block)
+      end
+      expect(user.allowed_to?(settings_url, project, member: true)).to be(true)
+      expect(seen).to eq([['projects', { member: true }], ['issue_digest_rules', { member: true }]])
+    end
+
     it 'open no other action of the project' do
       member_with(:view_digest_rules, :manage_digest_rules)
       %w[edit update close destroy].each do |action|
