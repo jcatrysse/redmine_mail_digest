@@ -45,7 +45,7 @@ RSpec.describe 'redmine_mail_digest registration' do
   end
 
   # The rules live in a tab of the project settings, so each digest permission
-  # must open that page, as core's manage_categories does.
+  # must open that page, but only as long as it means something in the project.
   describe 'the digest permissions and the project settings' do
     let(:settings_url) { { controller: 'projects', action: 'settings' } }
 
@@ -57,6 +57,41 @@ RSpec.describe 'redmine_mail_digest registration' do
     it 'view_digest_rules alone opens them' do
       member_with(:view_issues, :view_digest_rules)
       expect(user.allowed_to?(settings_url, project)).to be(true)
+    end
+
+    it 'neither opens them with the module off' do
+      member_with(:view_digest_rules, :manage_digest_rules)
+      project.enabled_modules.where(name: 'issue_digest').destroy_all
+      expect(user.allowed_to?(settings_url, project.reload)).to be(false)
+    end
+
+    it 'neither opens them for a non-member of a public project with the module off' do
+      project.update!(is_public: true)
+      Role.non_member.add_permission!(:view_digest_rules)
+      expect(user.allowed_to?(settings_url, project)).to be(true)
+      project.enabled_modules.where(name: 'issue_digest').destroy_all
+      expect(user.allowed_to?(settings_url, project.reload)).to be(false)
+    end
+
+    it 'another settings permission still opens them with the module off' do
+      member_with(:view_digest_rules, :manage_versions)
+      project.enabled_modules.where(name: 'issue_digest').destroy_all
+      expect(user.allowed_to?(settings_url, project.reload)).to be(true)
+    end
+
+    it 'open no other action of the project' do
+      member_with(:view_digest_rules, :manage_digest_rules)
+      %w[edit update close destroy].each do |action|
+        expect(user.allowed_to?({ controller: 'projects', action: action }, project)).to be(false), action
+      end
+    end
+
+    it 'only the one to view opens them in a closed project' do
+      member_with(:manage_digest_rules)
+      project.close
+      expect(user.allowed_to?(settings_url, project.reload)).to be(false)
+      user.members.first.roles.first.add_permission!(:view_digest_rules)
+      expect(User.find(user.id).allowed_to?(settings_url, project)).to be(true)
     end
   end
 end

@@ -222,8 +222,8 @@ Answered 2026-10-06 ("1: advies volgen, 2 en 3 bouwen"):
    Replaced 2026-12-23 by Jan's decision "only in the project settings":
    `view_digest_rules` opens `projects#settings` too, the menu entry is gone, the rule
    list page redirects to the settings tab. `view_digest_rules` stays `read: true`, so the
-   rules of a closed project stay readable; Redmine decides that per action, so it opens
-   the (empty) settings page of a closed project for the other settings permissions too.
+   rules of a closed project stay readable. Since 2026-12-24 `IssueDigest::UserPatch` opens
+   the page instead of a mapping in the permissions, so only while the module is on.
 3. **E-mail address recipients with the lookup switched off** are no longer mailed; the rule
    pages mark them "not sent". Built in `1bf128c`. Addresses still reach only registered users
    who may see the project's issues, which for a public project includes non-members.

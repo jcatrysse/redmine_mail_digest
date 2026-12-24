@@ -20,16 +20,14 @@ Redmine::Plugin.register :redmine_mail_digest do
            partial: 'settings/issue_digest_settings'
 
   project_module :issue_digest do
-    # Both open projects#settings, as core does for manage_categories and
-    # manage_versions: the rules live in a project settings tab, and every save
-    # redirects there. read: true keeps the tab readable in a closed project.
+    # Both also open projects#settings, where the rules live and every save
+    # redirects: see IssueDigest::UserPatch. read: true keeps the rules readable
+    # in a closed project.
     permission :view_digest_rules,
-               { 'issue_digest_rules' => [:index, :show],
-                 'projects' => [:settings] },
+               { 'issue_digest_rules' => [:index, :show] },
                read: true
     permission :manage_digest_rules,
-               { 'issue_digest_rules' => [:new, :create, :edit, :update, :destroy, :enable, :disable, :preview],
-                 'projects' => [:settings] }
+               { 'issue_digest_rules' => [:new, :create, :edit, :update, :destroy, :enable, :disable, :preview] }
   end
 end
 
@@ -40,3 +38,4 @@ end
 # ProjectsHelper itself (see lib/issue_digest/projects_helper_patch.rb).
 ProjectsController.helper(IssueDigest::DigestRulesHelper)
 ProjectsController.helper(IssueDigest::ProjectsHelperPatch)
+User.prepend(IssueDigest::UserPatch)

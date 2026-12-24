@@ -89,16 +89,26 @@ RSpec.describe ProjectsController, type: :controller do
       expect(page.at_css('#digest-rules-settings').text).to include('Weekly digest')
     end
 
-    # Redmine opens the page here for core's own settings permissions too
-    # (manage_categories without issue tracking); it holds no tab.
-    it 'shows no rules with the module off' do
+    it 'refuses the page with the module off, and drops Settings from the menu' do
+      get :show, params: { id: project.identifier }
+      expect(page.css('#main-menu a.settings').size).to eq(1)
+
       project.enabled_modules.where(name: 'issue_digest').destroy_all
       get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(response).to have_http_status(:forbidden)
+      get :show, params: { id: project.identifier }
       expect(response).to have_http_status(:ok)
-      expect(tab_ids).to eq([])
-      expect(page.at_css('#content p.nodata')).not_to be_nil
-      expect(response.body).not_to include('Weekly digest')
+      expect(page.css('#main-menu a.settings')).to be_empty
     end
+  end
+
+  it 'keeps the other settings of a user with another settings permission when the module is off' do
+    member_with(:view_digest_rules, :manage_digest_rules, :manage_versions)
+    project.enabled_modules.where(name: 'issue_digest').destroy_all
+    get :settings, params: { id: project.identifier }
+    expect(response).to have_http_status(:ok)
+    expect(tab_ids).to eq(['tab-versions'])
+    expect(page.css('#main-menu a.settings').size).to eq(1)
   end
 
   context 'with manage_digest_rules' do
@@ -123,15 +133,12 @@ RSpec.describe ProjectsController, type: :controller do
     end
   end
 
-  # Redmine decides per action what a closed project allows, so view_digest_rules
-  # (read: true) opens this page there for every settings permission. The tabs
-  # still ask for their own permission, which a closed project refuses.
-  it 'shows a project manager no settings of a closed project' do
+  # As in Redmine without the plugin.
+  it 'refuses a project manager the settings of a closed project' do
     member_with(:edit_project, :manage_members, :manage_versions)
     project.close
     get :settings, params: { id: project.identifier }
-    expect(response).to have_http_status(:ok)
-    expect(tab_ids).to eq([])
+    expect(response).to have_http_status(:forbidden)
     patch :update, params: { id: project.identifier, project: { name: 'Changed' } }
     expect(response).to have_http_status(:forbidden)
   end

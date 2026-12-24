@@ -93,7 +93,8 @@ Navigate to **Administration → Plugins → redmine_mail_digest → Configure**
 2. Check **Issue Digests** and save.
 3. A **Digest Rules** tab appears in the project settings, for users with
    *view digest rules*. That permission opens the project settings for the tab,
-   as *manage digest rules* does; the other tabs keep their own permissions.
+   as *manage digest rules* does, as long as the module is on; the other tabs
+   keep their own permissions.
 
 ### Permissions
 

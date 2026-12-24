@@ -131,6 +131,10 @@ try {
   await t.shot('module-off', 'module Issue digests switched off: the rule list is refused (403), also to the manager');
   await t.go(`/projects/${P}/settings`);
   if (await t.page.locator('#tab-digest_rules').count()) t.problems.push('module off: the Digest rules tab is still shown');
+  await t.login('viewer');
+  await t.go(`/projects/${P}`);
+  if (await t.page.locator('#main-menu a.settings').count()) t.problems.push('module off, viewer: Settings in the project menu');
+  await t.go(`/projects/${P}/settings`, { status: 403 });
 } finally {
   runner(`p = Project.find_by!(identifier: '${P}'); p.enabled_module_names = (p.enabled_module_names + ['issue_digest']).uniq; p.save!`);
 }

@@ -17,8 +17,9 @@
   Digest Rules tab, which was a 403 for a role without another settings
   permission. The rules live in that tab only: `/projects/<id>/digest_rules`
   redirects to it, and the rule pages mark *Settings* in the project menu.
-- The Settings page of a closed project opens, with only what is readable
-  there: the Digest Rules, without actions, for users who may view them.
+- The digest permissions open the project settings only while the *Issue
+  Digests* module is on in that project; in a closed project *view digest rules*
+  still opens them, with the rules read-only.
 - Switching the **e-mail address lookup** off now also stops mail to the
   addresses already stored on rules (before, it only hid the form field). The
   rule pages mark such addresses "not sent".
