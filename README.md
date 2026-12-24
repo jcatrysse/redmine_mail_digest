@@ -96,6 +96,9 @@ Navigate to **Administration → Plugins → redmine_mail_digest → Configure**
    as *manage digest rules* does, as long as the module is on; the other tabs
    keep their own permissions.
 
+Rules of a closed or archived project are not sent, whatever the options of the
+rake task. In a closed project the rules stay readable.
+
 ### Permissions
 
 Assign roles in **Administration → Roles and Permissions → Issue Digest**:

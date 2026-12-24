@@ -170,8 +170,50 @@ RSpec.describe IssueDigestMailer, type: :mailer do
     end
 
     it 'renders the manage-settings footer link' do
+      project.enabled_modules.create!(name: 'issue_digest')
       expect(html).to include('https://redmine.example.com/projects/my-project/settings?tab=digest_rules')
       expect(html).to include('Manage digest settings')
+    end
+  end
+
+  # ------------------------------------------------------------------
+  # Footer link: only for a recipient who may see the rules
+  # ------------------------------------------------------------------
+  describe 'manage-settings footer link per recipient' do
+    let(:recipient) { create(:user) }
+    let(:mail)      { described_class.digest_email(rule, recipient, [], nil) }
+    let(:parts)     { [mail.html_part.body.to_s, mail.text_part.body.to_s] }
+
+    before { project.enabled_modules.create!(name: 'issue_digest') }
+
+    def member_with(*permissions, proj: project)
+      add_member(recipient, proj, Role.create!(name: "Footer_#{SecureRandom.hex(4)}", permissions: permissions))
+    end
+
+    %i[view_digest_rules manage_digest_rules].each do |permission|
+      it "is in both parts with #{permission}" do
+        member_with(:view_issues, permission)
+        expect(parts).to all(include('/projects/my-project/settings?tab=digest_rules'))
+        expect(parts).to all(include('Manage digest settings'))
+      end
+    end
+
+    it 'is in neither part without a digest permission, the rest of the footer stays' do
+      member_with(:view_issues, :edit_project)
+      parts.each do |part|
+        expect(part).not_to include('tab=digest_rules')
+        expect(part).not_to include('Manage digest settings')
+        expect(part).to include('You received this digest because you are a member of My Project.')
+      end
+      expect(mail.text_part.body.to_s).to match(/member of My Project\.\r?\n\S/)
+    end
+
+    it 'does not count a digest permission in another project' do
+      member_with(:view_issues)
+      other = create(:project)
+      other.enabled_modules.create!(name: 'issue_digest')
+      member_with(:view_digest_rules, proj: other)
+      parts.each { |part| expect(part).not_to include('tab=digest_rules') }
     end
   end
 

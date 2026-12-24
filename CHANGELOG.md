@@ -20,6 +20,10 @@
 - The digest permissions open the project settings only while the *Issue
   Digests* module is on in that project; in a closed project *view digest rules*
   still opens them, with the rules read-only.
+- Digests of closed projects are no longer sent, nor in a forced or manual run,
+  like those of archived projects. They resume when the project is reopened.
+- The "Manage digest settings" link in the footer of a digest mail is only there
+  for recipients with *view digest rules* or *manage digest rules* in the project.
 - Switching the **e-mail address lookup** off now also stops mail to the
   addresses already stored on rules (before, it only hid the form field). The
   rule pages mark such addresses "not sent".

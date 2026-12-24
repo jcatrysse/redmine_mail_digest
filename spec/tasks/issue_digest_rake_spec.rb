@@ -96,6 +96,27 @@ RSpec.describe 'redmine:issue_digest rake tasks' do
         .to change(IssueDigestRun, :count).by(0)
     end
 
+    it 'skips rules for closed projects, also in a forced or manual run' do
+      project.update_column(:status, Project::STATUS_CLOSED)
+      make_issue
+      [{}, { 'FORCE' => '1' }, { 'MANUAL' => '1', 'RULE_ID' => rule.id.to_s }].each do |env|
+        ENV.update(env)
+        expect { reenable('redmine:issue_digest:send').invoke }
+          .to change(IssueDigestRun, :count).by(0), "sent with #{env.inspect}"
+        reset_env_keys
+      end
+      expect(IssueDigestMailer).not_to have_received(:digest_email)
+      expect(rule.reload.last_schedule_key).to be_nil
+    end
+
+    it 'sends again once the project is reopened' do
+      project.update_column(:status, Project::STATUS_CLOSED)
+      reenable('redmine:issue_digest:send').invoke
+      project.update_column(:status, Project::STATUS_ACTIVE)
+      expect { reenable('redmine:issue_digest:send').invoke }
+        .to change(IssueDigestRun, :count).by(1)
+    end
+
     it 'skips inactive rules' do
       rule.update_column(:active, false)
       expect { reenable('redmine:issue_digest:send').invoke }

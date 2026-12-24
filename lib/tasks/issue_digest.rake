@@ -34,7 +34,7 @@ namespace :redmine do
                 .joins(:project)
                 .joins('INNER JOIN enabled_modules ON enabled_modules.project_id = projects.id')
                 .where(enabled_modules: { name: 'issue_digest' })
-                .where("#{Project.table_name}.status != ?", Project::STATUS_ARCHIVED)
+                .where("#{Project.table_name}.status = ?", Project::STATUS_ACTIVE)
                 .where(active: true)
                 .where('start_on IS NULL OR start_on <= ?', today + 1)
                 .where('end_on IS NULL OR end_on >= ?', today - 1)

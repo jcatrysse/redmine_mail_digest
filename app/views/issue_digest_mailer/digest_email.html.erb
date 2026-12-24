@@ -87,7 +87,9 @@
   <div class="email-footer">
     <p>
       <%= I18n.t('redmine_mail_digest.mailer.footer_member_notice', project: @project.name) %><br>
+      <% if @user.digest_rules_allowed?(@project) %>
       <a href="<%= digest_settings_url %>"><%= I18n.t('redmine_mail_digest.mailer.footer_manage_link') %></a><br>
+      <% end %>
       <%= I18n.t('redmine_mail_digest.mailer.footer_generated_by') %>
     </p>
   </div>
