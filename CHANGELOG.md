@@ -22,6 +22,9 @@
   them, with the rules read-only.
 - *Manage digest rules* includes viewing the rules and their run history; before,
   a role without *view digest rules* could change a rule but not see the list.
+- Digest mails are in the recipient's language, or in Redmine's default language
+  for a user without one, like Redmine's own mails; they were always in English.
+  The labels in the plain-text part are now those of the HTML part.
 - Digests of closed projects are no longer sent, nor in a forced or manual run,
   like those of archived projects. They resume when the project is reopened.
 - The "Manage digest settings" link in the footer of a digest mail is only there

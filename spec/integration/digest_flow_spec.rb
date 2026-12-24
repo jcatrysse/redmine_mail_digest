@@ -78,6 +78,56 @@ RSpec.describe 'Digest pipeline integration', type: :request do
     end
   end
 
+  describe "language: the recipient's, else Redmine's default" do
+    let!(:rule) do
+      create(:issue_digest_rule, project: project, name: 'Daily', include_open: true,
+                                 group_by: 'assignee', recipient_modes: ['project_members'])
+    end
+
+    before do
+      project.enabled_modules.create!(name: 'issue_digest')
+      add_member(alice)
+      add_member(bob)
+      make_issue(subject: 'Unassigned work', start_date: Date.new(2026, 3, 2))
+      alice.update_column(:language, 'nl')
+    end
+
+    def mail_parts(user)
+      mail = ActionMailer::Base.deliveries.find { |m| m.to.include?(user.mail) }
+      [mail.html_part.decoded, mail.text_part.decoded]
+    end
+
+    it 'mails each recipient of one run in their own language' do
+      I18n.with_locale(:en) do
+        IssueDigest::DigestSender.new(rule, trigger: :manual).send
+        expect(I18n.locale).to eq(:en)
+      end
+
+      mail_parts(alice).each do |part|
+        expect(part).to include('U ontving deze digest omdat u lid bent van', 'Digestinstellingen beheren')
+        expect(part).to include('Niet toegewezen', 'Startdatum', '02-03-2026')
+        expect(part).not_to match(/Unassigned \(|Assignee|Due date|Updated|You received/)
+      end
+      mail_parts(bob).each do |part|
+        expect(part).to include('You received this digest because you are a member of', 'Unassigned', 'Due date')
+      end
+    end
+
+    it 'writes the weekday and month of the text part in that language' do
+      allow(Date).to receive(:current).and_return(Date.new(2026, 3, 2))
+      IssueDigest::DigestSender.new(rule, trigger: :manual).send
+      expect(mail_parts(alice).last).to include('maandag, 02 maart 2026')
+      expect(mail_parts(bob).last).to include('Monday, 02 March 2026')
+    end
+
+    it "falls back to Redmine's default language for a user without one" do
+      bob.update_column(:language, '')
+      allow(Setting).to receive(:default_language).and_return('nl')
+      IssueDigest::DigestSender.new(rule, trigger: :manual).send
+      expect(mail_parts(bob).last).to include('U ontving deze digest omdat u lid bent van')
+    end
+  end
+
   describe 'recipient mode: assignees (source-aware personalization)' do
     it 'emails only assignees of matching issues, each scoped to their own work' do
       add_member(alice)

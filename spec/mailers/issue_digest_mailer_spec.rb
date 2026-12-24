@@ -246,8 +246,8 @@ RSpec.describe IssueDigestMailer, type: :mailer do
 
     it 'adds a Start line to the text part, formatted like the due date' do
       text = described_class.digest_email(rule, user, [started, no_start], nil).text_part.body.to_s
-      expect(text).to include("Start: #{I18n.l(started.start_date)}  Due: #{I18n.l(started.due_date)}")
-      expect(text).to include('Start: —  Due: —')
+      expect(text).to include("Start date: #{I18n.l(started.start_date)}  Due date: #{I18n.l(started.due_date)}")
+      expect(text).to include('Start date: —  Due date: —')
     end
   end
 

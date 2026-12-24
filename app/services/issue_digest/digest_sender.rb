@@ -14,6 +14,8 @@ module IssueDigest
   # In dry_run mode, no DB writes happen and no emails are delivered;
   # the planned actions are echoed to STDOUT.
   class DigestSender
+    include Redmine::I18n
+
     DEFAULT_MAX_ISSUES_PER_EMAIL = 500
     MIN_MAX_ISSUES_PER_EMAIL = 1
     MAX_MAX_ISSUES_PER_EMAIL = 5000
@@ -165,10 +167,11 @@ module IssueDigest
         return { status: :skipped, issues_count: 0 }
       end
 
-      grouped_issues = group_issues(issues, @rule.group_by)
-
       begin
-        IssueDigestMailer.digest_email(@rule, user, issues, grouped_issues).deliver_now
+        ::I18n.with_locale(mail_locale(user)) do
+          grouped_issues = group_issues(issues, @rule.group_by)
+          IssueDigestMailer.digest_email(@rule, user, issues, grouped_issues).deliver_now
+        end
         recorder.record_delivery(user, 'sent', issues_count: issues_count, sent_at: Time.current)
         { status: :sent, issues_count: issues_count }
       rescue StandardError => e
@@ -180,6 +183,11 @@ module IssueDigest
       Rails.logger.error "[IssueDigest] Rule ##{@rule.id}: issue resolution for user ##{user.id} failed: #{e.class}: #{e.message.to_s.truncate(200)}"
       recorder.record_delivery(user, 'failed', issues_count: 0, error_message: e.message.to_s.truncate(2000))
       { status: :failed, issues_count: 0 }
+    end
+
+    # As in Redmine's own mails: the recipient's language, else the default one.
+    def mail_locale(user)
+      find_language(user.language) || find_language(Setting.default_language) || ::I18n.default_locale
     end
 
     def preload_issue_associations(scope)

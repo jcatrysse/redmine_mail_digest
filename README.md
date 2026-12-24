@@ -32,7 +32,8 @@ mailer, not Redmine's notification `Mailer`) and triggered by a cron-driven rake
 - **Dry-run mode** — preview what would be sent without sending anything, from the
   command line (`DRY_RUN=1`) or via the **"Preview (dry run)"** button on the rule
   page (shows per-recipient issue counts; no emails sent, nothing written)
-- **HTML and plain-text emails** — multipart email consistent with Redmine's style
+- **HTML and plain-text emails** — multipart email consistent with Redmine's style,
+  in the recipient's language
 - Built for **Redmine 7.0** (requires Redmine 6.0 or later; tested on 7.0)
 
 ---

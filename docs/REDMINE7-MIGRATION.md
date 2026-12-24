@@ -266,7 +266,8 @@ Actions the person doing the upgrade must take, or know about, for this plugin:
   open the project settings (only the tabs their permissions allow), where the Digest Rules tab
   is, read-only in a closed project; rules with e-mail address recipients stop mailing those
   addresses while "Allow email-address recipient lookup" is off in the plugin settings. Check
-  that setting before the upgrade if rules use addresses. Closed projects send no digests.
+  that setting before the upgrade if rules use addresses. Closed projects send no digests, and
+  each digest mail is in the recipient's language instead of English.
 - **Check the existing rules**: the form bugs fixed here exist in the version GEOxyz runs today
   (`docs/e2e/before/rule-lifecycle-created.png`). Rules created or saved through the form may
   carry a wrong timezone, weekday, day of month or interval. Find them with

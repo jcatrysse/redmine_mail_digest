@@ -1,6 +1,6 @@
 ==================================================
 <%= @project.name %> — <%= @rule.name %>
-<%= @date.strftime('%A, %d %B %Y') %>
+<%= I18n.l(@date, format: '%A, %d %B %Y') %>
 ==================================================
 
 <%# Plain-text part: emit the intro as its formatting source, mirroring how
@@ -22,8 +22,8 @@
 
 <% group_issues.each do |issue| %>
 #<%= issue.id %>  [<%= issue.tracker&.name %>]  <%= issue.subject %>
-      Status: <%= issue.status&.name %>  Priority: <%= issue.priority&.name %>  Assignee: <%= format_assignee(issue) %>
-      Start: <%= format_start_date(issue) %>  Due: <%= format_due_date(issue) %>  Updated: <%= issue.updated_on&.strftime('%Y-%m-%d') %>
+      <%= I18n.t('redmine_mail_digest.mailer.column_status') %>: <%= issue.status&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_priority') %>: <%= issue.priority&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_assignee') %>: <%= format_assignee(issue) %>
+      <%= I18n.t('redmine_mail_digest.mailer.column_start_date') %>: <%= format_start_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_due_date') %>: <%= format_due_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_updated') %>: <%= issue.updated_on&.strftime('%Y-%m-%d') %>
       <%= digest_issue_url(issue) %>
 
 <% end %>
@@ -31,8 +31,8 @@
 <% else %>
 <% @issues.each do |issue| %>
 #<%= issue.id %>  [<%= issue.tracker&.name %>]  <%= issue.subject %>
-      Status: <%= issue.status&.name %>  Priority: <%= issue.priority&.name %>  Assignee: <%= format_assignee(issue) %>
-      Start: <%= format_start_date(issue) %>  Due: <%= format_due_date(issue) %>  Updated: <%= issue.updated_on&.strftime('%Y-%m-%d') %>
+      <%= I18n.t('redmine_mail_digest.mailer.column_status') %>: <%= issue.status&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_priority') %>: <%= issue.priority&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_assignee') %>: <%= format_assignee(issue) %>
+      <%= I18n.t('redmine_mail_digest.mailer.column_start_date') %>: <%= format_start_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_due_date') %>: <%= format_due_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_updated') %>: <%= issue.updated_on&.strftime('%Y-%m-%d') %>
       <%= digest_issue_url(issue) %>
 
 <% end %>
