@@ -7,19 +7,18 @@ module IssueDigest
   # Mapping projects#settings in the permissions themselves, as core does for
   # manage_categories, opens an empty settings page once the module is off:
   # Redmine checks the module per action there, and edit_project always maps
-  # this one. Asking for the permission by name includes its module and, in a
-  # closed project, whether it is a read permission.
+  # this one. The rule list is mapped by the digest permissions only, so asking
+  # for that action includes the module.
   module UserPatch
-    DIGEST_PERMISSIONS = %i[view_digest_rules manage_digest_rules].freeze
-
     def allowed_to?(action, context, options = {}, &block)
       super || (context.is_a?(Project) && project_settings_action?(action) &&
                 digest_rules_allowed?(context, &block))
     end
 
-    # Whether the user has either digest permission in the project.
+    # Whether the user may see the digest rules of the project: with either
+    # digest permission.
     def digest_rules_allowed?(project, &block)
-      DIGEST_PERMISSIONS.any? { |permission| allowed_to?(permission, project, &block) }
+      allowed_to?({ controller: 'issue_digest_rules', action: 'index' }, project, &block)
     end
 
     private

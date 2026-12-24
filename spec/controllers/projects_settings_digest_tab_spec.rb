@@ -133,6 +133,26 @@ RSpec.describe ProjectsController, type: :controller do
     end
   end
 
+  context 'with manage_digest_rules alone' do
+    before { member_with(:manage_digest_rules) }
+
+    it 'shows the rules with their actions' do
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(tab_ids).to eq(['tab-digest_rules'])
+      expect(page.at_css('#digest-rules-settings').text).to include('Weekly digest')
+      %w[icon-add icon-time icon-edit icon-lock icon-del].each do |css|
+        expect(page.css("#digest-rules-settings .#{css}").size).to be >= 1, "no .#{css}"
+      end
+    end
+
+    it 'shows the rules of a closed project without actions' do
+      project.close
+      get :settings, params: { id: project.identifier, tab: 'digest_rules' }
+      expect(tab_ids).to eq(['tab-digest_rules'])
+      expect(page.css('#digest-rules-settings').css('.icon-add, .icon-edit, .icon-lock, .icon-del')).to be_empty
+    end
+  end
+
   # As in Redmine without the plugin.
   it 'refuses a project manager the settings of a closed project' do
     member_with(:edit_project, :manage_members, :manage_versions)

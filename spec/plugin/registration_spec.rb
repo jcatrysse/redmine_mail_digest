@@ -32,7 +32,13 @@ RSpec.describe 'redmine_mail_digest registration' do
       expect(user.allowed_to?(rules_url, project)).to be(true)
     end
 
-    it 'are not allowed without view_digest_rules' do
+    it 'are allowed with manage_digest_rules alone' do
+      member_with(:view_issues, :manage_digest_rules)
+      expect(user.allowed_to?(rules_url, project)).to be(true)
+      expect(user.allowed_to?(rules_url.merge(action: 'show'), project)).to be(true)
+    end
+
+    it 'are not allowed without a digest permission' do
       member_with(:view_issues)
       expect(user.allowed_to?(rules_url, project)).to be(false)
     end
@@ -86,12 +92,13 @@ RSpec.describe 'redmine_mail_digest registration' do
       end
     end
 
-    it 'only the one to view opens them in a closed project' do
-      member_with(:manage_digest_rules)
-      project.close
-      expect(user.allowed_to?(settings_url, project.reload)).to be(false)
-      user.members.first.roles.first.add_permission!(:view_digest_rules)
-      expect(User.find(user.id).allowed_to?(settings_url, project)).to be(true)
+    %i[view_digest_rules manage_digest_rules].each do |permission|
+      it "#{permission} opens them in a closed project, to read" do
+        member_with(permission)
+        project.close
+        expect(user.allowed_to?(settings_url, project.reload)).to be(true)
+        expect(user.allowed_to?({ controller: 'issue_digest_rules', action: 'edit' }, project)).to be(false)
+      end
     end
   end
 end

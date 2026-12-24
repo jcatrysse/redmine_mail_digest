@@ -92,8 +92,8 @@ Navigate to **Administration → Plugins → redmine_mail_digest → Configure**
 1. Open a project → **Settings → Modules**.
 2. Check **Issue Digests** and save.
 3. A **Digest Rules** tab appears in the project settings, for users with
-   *view digest rules*. That permission opens the project settings for the tab,
-   as *manage digest rules* does, as long as the module is on; the other tabs
+   *view digest rules* or *manage digest rules*. Either permission opens the
+   project settings for the tab, as long as the module is on; the other tabs
    keep their own permissions.
 
 Rules of a closed or archived project are not sent, whatever the options of the
@@ -105,8 +105,8 @@ Assign roles in **Administration → Roles and Permissions → Issue Digest**:
 
 | Permission | Recommended roles |
 |-----------|-----------------|
-| `manage_digest_rules` | Manager, Project Manager, together with `view_digest_rules` |
-| `view_digest_rules` | Developer, Reporter (optional; shows the Digest Rules tab in the project settings) |
+| `manage_digest_rules` | Manager, Project Manager (includes viewing the rules) |
+| `view_digest_rules` | Developer, Reporter (optional; shows the Digest Rules tab in the project settings, read-only) |
 
 ---
 

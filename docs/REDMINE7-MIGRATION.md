@@ -124,7 +124,7 @@ Browser baseline (production mode, PostgreSQL): smoke 15 screenshots, core 6, 0 
 |---|---|---|---|
 | Plugin settings (max issues per mail, retention, e-mail address lookup) | Administration > Plugins > Configure | `settings.mjs` | `settings-form`, `-saved`, `-email-field-on`, `-refused` (non-admin 403), `-anonymous` (login) |
 | Project module + permissions `view_digest_rules` / `manage_digest_rules` | project Settings > Modules; Roles | `access.mjs` | `access-tab-manager`, `-tab-digester` (only the plugin permissions: settings page with just this tab), `-tab-viewer`, `-show-viewer`, `-new-refused-viewer`, `-index-refused-reporter`, `-private-refused-outsider`, `-anonymous`, `-other-project-404`, `-module-off` |
-| Digest Rules tab in the project settings, the only rule list | Settings > Digest Rules (with `view_digest_rules`) | `access.mjs`, `rule_lifecycle.mjs` | `access-tab-manager`, `access-tab-viewer`, `rule-lifecycle-created` |
+| Digest Rules tab in the project settings, the only rule list | Settings > Digest Rules (with either digest permission) | `access.mjs`, `rule_lifecycle.mjs` | `access-tab-manager`, `access-tab-viewer`, `rule-lifecycle-created` |
 | New rule / create, schedule fields per type, invalid input | New Digest Rule | `rule_lifecycle.mjs` | `rule-lifecycle-new-form`, `-form-every-n-hours`, `-invalid`, `-created` |
 | Show rule (details, formatted intro, run history) | rule name | `rule_lifecycle.mjs`, `digest_send.mjs` | `rule-lifecycle-show`, `digest-send-run-history` |
 | Edit / update, invalid update | Edit | `rule_lifecycle.mjs` | `rule-lifecycle-edit`, `-updated`, `-invalid-update` |
@@ -223,7 +223,8 @@ Answered 2026-10-06 ("1: advies volgen, 2 en 3 bouwen"):
    `view_digest_rules` opens `projects#settings` too, the menu entry is gone, the rule
    list page redirects to the settings tab. `view_digest_rules` stays `read: true`, so the
    rules of a closed project stay readable. Since 2026-12-24 `IssueDigest::UserPatch` opens
-   the page instead of a mapping in the permissions, so only while the module is on.
+   the page instead of a mapping in the permissions, so only while the module is on, and
+   `manage_digest_rules` includes viewing the rules.
 3. **E-mail address recipients with the lookup switched off** are no longer mailed; the rule
    pages mark them "not sent". Built in `1bf128c`. Addresses still reach only registered users
    who may see the project's issues, which for a public project includes non-members.

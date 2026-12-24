@@ -17,7 +17,7 @@ module IssueDigest
   module ProjectsHelperPatch
     def project_settings_tabs
       tabs = super
-      if @project.present? && User.current.allowed_to?(:view_digest_rules, @project)
+      if @project.present? && User.current.digest_rules_allowed?(@project)
         tabs << {
           name:    'digest_rules',
           partial: 'projects/settings/digest_rules',

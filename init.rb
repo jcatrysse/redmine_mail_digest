@@ -20,14 +20,14 @@ Redmine::Plugin.register :redmine_mail_digest do
            partial: 'settings/issue_digest_settings'
 
   project_module :issue_digest do
-    # Both also open projects#settings, where the rules live and every save
-    # redirects: see IssueDigest::UserPatch. read: true keeps the rules readable
-    # in a closed project.
+    # Both show the rules, and open projects#settings, where the rules live and
+    # every save redirects: see IssueDigest::UserPatch. read: true keeps the
+    # rules readable in a closed project.
     permission :view_digest_rules,
                { 'issue_digest_rules' => [:index, :show] },
                read: true
     permission :manage_digest_rules,
-               { 'issue_digest_rules' => [:new, :create, :edit, :update, :destroy, :enable, :disable, :preview] }
+               { 'issue_digest_rules' => [:index, :show, :new, :create, :edit, :update, :destroy, :enable, :disable, :preview] }
   end
 end
 

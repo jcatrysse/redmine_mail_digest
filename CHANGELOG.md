@@ -18,8 +18,10 @@
   permission. The rules live in that tab only: `/projects/<id>/digest_rules`
   redirects to it, and the rule pages mark *Settings* in the project menu.
 - The digest permissions open the project settings only while the *Issue
-  Digests* module is on in that project; in a closed project *view digest rules*
-  still opens them, with the rules read-only.
+  Digests* module is on in that project; in a closed project they still open
+  them, with the rules read-only.
+- *Manage digest rules* includes viewing the rules and their run history; before,
+  a role without *view digest rules* could change a rule but not see the list.
 - Digests of closed projects are no longer sent, nor in a forced or manual run,
   like those of archived projects. They resume when the project is reopened.
 - The "Manage digest settings" link in the footer of a digest mail is only there
