@@ -89,7 +89,8 @@ RSpec.describe 'redmine_mail_digest registration' do
       member_with(:view_digest_rules)
       seen = []
       user.define_singleton_method(:allowed_to?) do |action, context, options = {}, &block|
-        seen << [action[:controller], options]
+        # other plugins' patches ask for a permission by name
+        seen << [action[:controller], options] if action.is_a?(Hash)
         super(action, context, options, &block)
       end
       expect(user.allowed_to?(settings_url, project, member: true)).to be(true)
