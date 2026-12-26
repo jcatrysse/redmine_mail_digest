@@ -160,6 +160,7 @@ module IssueDigest
       issues = IssueDigest::IssueResolver.new(@rule, user: user, recipient_modes: recipient.modes)
                                          .resolve.limit(max_issues_per_email)
       issues = preload_issue_associations(issues).to_a
+      preload_issue_access(issues)
       issues_count = issues.size
 
       if issues.empty? && !@rule.send_empty?
@@ -192,6 +193,13 @@ module IssueDigest
 
     def preload_issue_associations(scope)
       scope.includes(:tracker, :status, :priority, :assigned_to, :fixed_version, :category)
+    end
+
+    # What the mailer's digest_issue_openable? reads of each issue next to the above.
+    def preload_issue_access(issues)
+      return unless Issue.method_defined?(:detail_access_granted?)
+
+      ActiveRecord::Associations::Preloader.new(records: issues, associations: [:project, :watcher_users]).call
     end
 
     # Returns nil for group_by='none'; otherwise returns a hash {label => [issues]}.

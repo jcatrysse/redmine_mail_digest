@@ -24,7 +24,9 @@
 #<%= issue.id %>  [<%= issue.tracker&.name %>]  <%= issue.subject %>
       <%= I18n.t('redmine_mail_digest.mailer.column_status') %>: <%= issue.status&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_priority') %>: <%= issue.priority&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_assignee') %>: <%= format_assignee(issue) %>
       <%= I18n.t('redmine_mail_digest.mailer.column_start_date') %>: <%= format_start_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_due_date') %>: <%= format_due_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_updated') %>: <%= issue.updated_on&.strftime('%Y-%m-%d') %>
+<% if digest_issue_openable?(issue, @user) %>
       <%= digest_issue_url(issue) %>
+<% end %>
 
 <% end %>
 <% end %>
@@ -33,7 +35,9 @@
 #<%= issue.id %>  [<%= issue.tracker&.name %>]  <%= issue.subject %>
       <%= I18n.t('redmine_mail_digest.mailer.column_status') %>: <%= issue.status&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_priority') %>: <%= issue.priority&.name %>  <%= I18n.t('redmine_mail_digest.mailer.column_assignee') %>: <%= format_assignee(issue) %>
       <%= I18n.t('redmine_mail_digest.mailer.column_start_date') %>: <%= format_start_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_due_date') %>: <%= format_due_date(issue) %>  <%= I18n.t('redmine_mail_digest.mailer.column_updated') %>: <%= issue.updated_on&.strftime('%Y-%m-%d') %>
+<% if digest_issue_openable?(issue, @user) %>
       <%= digest_issue_url(issue) %>
+<% end %>
 
 <% end %>
 <% end %>

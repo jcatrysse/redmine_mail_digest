@@ -276,6 +276,36 @@ RSpec.describe IssueDigestMailer, type: :mailer do
   end
 
   # ------------------------------------------------------------------
+  # redmine_view_issue_description, when installed, refuses the issue page to some users
+  # ------------------------------------------------------------------
+  describe 'issues the recipient may not open' do
+    let!(:closed) { make_issue(subject: 'Refused & <b> "q"') }
+    let!(:opened) { make_issue(subject: 'Opened issue') }
+
+    before do
+      recipient = user
+      closed.define_singleton_method(:detail_access_granted?) { |viewer| viewer != recipient }
+      opened.define_singleton_method(:detail_access_granted?) { |viewer| viewer == recipient }
+    end
+
+    [nil, 'Group'].each do |group|
+      it "shows them without a link#{' in a grouped digest' if group}" do
+        issues = [closed, opened]
+        mail = described_class.digest_email(rule, user, issues, group && { group => issues })
+        html = Nokogiri::HTML5(mail.html_part.body.decoded)
+        text = mail.text_part.body.decoded
+
+        expect(html.css('tbody a').map { |a| [a['href'], a.text] }).to eq(
+          ["##{opened.id}", 'Opened issue'].map { |title| ["https://redmine.example.com/issues/#{opened.id}", title] }
+        )
+        expect(html.css('tbody tr').first.css('td').map(&:text)).to include("##{closed.id}", 'Refused & <b> "q"')
+        expect(text).to include("##{closed.id}  [", 'Refused & ', "https://redmine.example.com/issues/#{opened.id}\n")
+        expect(text).not_to include("/issues/#{closed.id}\n")
+      end
+    end
+  end
+
+  # ------------------------------------------------------------------
   # Empty digest (send_empty=true)
   # ------------------------------------------------------------------
   describe 'empty digest with send_empty=true' do

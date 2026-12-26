@@ -38,6 +38,8 @@
   first, Project > Settings answered HTTP 500.
 
 ### Fixed
+- With redmine_view_issue_description, an issue whose page the recipient may not
+  open is in the digest without a link: it led to a 403.
 - Digest Rules list: "No runs recorded yet" was unreadable (a block-level
   notice inside a table cell), and rule names are left-aligned as in Redmine's
   own lists. The browser title of the rule pages names the page.

@@ -1,7 +1,7 @@
 <tr>
-  <td><a href="<%= digest_issue_url(issue) %>">#<%= issue.id %></a></td>
+  <td><%= link_to_if digest_issue_openable?(issue, @user), "##{issue.id}", digest_issue_url(issue) %></td>
   <td><%= issue.tracker&.name %></td>
-  <td><a href="<%= digest_issue_url(issue) %>"><%= issue.subject %></a></td>
+  <td><%= link_to_if digest_issue_openable?(issue, @user), issue.subject, digest_issue_url(issue) %></td>
   <td><%= issue.status&.name %></td>
   <td class="<%= priority_css_class(issue) %>"><%= issue.priority&.name %></td>
   <td><%= format_assignee(issue) %></td>

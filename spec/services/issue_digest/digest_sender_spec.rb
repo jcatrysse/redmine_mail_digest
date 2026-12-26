@@ -248,6 +248,32 @@ RSpec.describe IssueDigest::DigestSender, type: :service do
     end
   end
 
+  # Only with redmine_view_issue_description: the mail asks it for each issue who may open it
+  if Issue.method_defined?(:detail_access_granted?)
+    it 'loads what the check on each issue reads with the issues' do
+      role = Role.create!(name: 'Digest reader', permissions: [:view_issues, :view_watched_issues])
+      reader = create(:user)
+      Member.create!(principal: reader, project: project, roles: [role])
+      allow_any_instance_of(IssueDigest::RecipientResolver).to receive(:recipients).and_return([recipient(reader)])
+      issues = nil
+      allow(IssueDigestMailer).to receive(:digest_email) { |_rule, _user, sent| (issues = sent) && mail_double }
+      queries_with = lambda do |count|
+        count.times { make_issue }
+        described_class.new(rule, dry_run: false).send
+        viewer = User.find(reader.id)
+        queries = 0
+        counter = ->(*, payload) { queries += 1 unless payload[:name] == 'SCHEMA' || payload[:cached] }
+        ActiveSupport::Notifications.subscribed(counter, 'sql.active_record') do
+          expect(issues.map { |issue| issue.detail_access_granted?(viewer) }).to all(be(false))
+        end
+        [issues.size, queries]
+      end
+      size, queries = queries_with.call(2)
+
+      expect(queries_with.call(6)).to eq([size + 6, queries])
+    end
+  end
+
   describe '#send (orphaned query warning)' do
     it 'populates warning_message on the run when the query no longer exists' do
       rule.update_column(:query_id, 999_999)

@@ -37,6 +37,12 @@ class IssueDigestMailer < ActionMailer::Base
       "#{base_url}/issues/#{issue.id}"
     end
 
+    # redmine_view_issue_description, when installed, refuses the issue page to
+    # some of those who see the issue in a list.
+    def digest_issue_openable?(issue, user)
+      !issue.respond_to?(:detail_access_granted?) || issue.detail_access_granted?(user)
+    end
+
     def digest_settings_url
       "#{base_url}/projects/#{@project.identifier}/settings?tab=digest_rules"
     end
