@@ -134,9 +134,9 @@ for (const k of ['day8', 'nostart', 'assigned', 'group', 'closed']) {
   if (html.includes(`E2E SSU ${k}<`)) t.problems.push(`mail: issue "${k}" should not be in it`);
 }
 if (!/<th>Start date<\/th>\s*<th>Due date<\/th>/.test(html)) t.problems.push('mail: no "Start date" column before "Due date"');
-const startLines = (text.match(/Start: \S+ {2}Due: /g) || []).length;
-if (startLines !== 3) t.problems.push(`text part: ${startLines} "Start: ... Due:" lines, expected 3`);
-record('text part, issue lines', text.split(/\r?\n/).filter(l => /^#\d+|Start:/.test(l)).join('\n'));
+const startLines = (text.match(/Start date: \S+ {2}Due date: /g) || []).length;
+if (startLines !== 3) t.problems.push(`text part: ${startLines} "Start date: ... Due date:" lines, expected 3`);
+record('text part, issue lines', text.split(/\r?\n/).filter(l => /^#\d+|Start date:/.test(l)).join('\n'));
 await t.page.setContent(html);
 await t.shot('mail', 'The mail to Viewer E2E as a mail client shows it: only the unassigned open issues starting today, in 3 and in 7 days, with the Start date column');
 
