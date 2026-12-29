@@ -21,7 +21,7 @@ de:
   field_last_success_at: "Letzter erfolgreicher Versand"
   text_run_history_truncated: "Die %{shown} neuesten von %{total} Ausführungen werden angezeigt."
   label_show_all_runs: "Alle anzeigen (bis zu %{max})"
-  label_issue_digest_settings: "Issue-Digest-Einstellungen"
+  label_issue_digest_settings: Ticket-Digest-Einstellungen
 
   schedule_desc_daily: "Täglich um %{time} %{tz}"
   schedule_desc_weekdays: "An %{days} um %{time} %{tz}"
@@ -44,26 +44,26 @@ de:
   field_start_on: "Startdatum"
   field_end_on: "Enddatum"
   field_query_id: "Basierend auf gespeicherter Abfrage"
-  field_include_subprojects: "Teilprojekt-Issues einbeziehen"
-  field_include_open: "Offene Issues einbeziehen"
-  field_include_closed: "Geschlossene Issues einbeziehen"
-  field_include_overdue: "Overdue open issues"
-  field_include_due_soon: "Open issues due soon"
+  field_include_subprojects: Teilprojekt-Tickets einbeziehen
+  field_include_open: Offene Tickets einbeziehen
+  field_include_closed: Geschlossene Tickets einbeziehen
+  field_include_overdue: Überfällige offene Tickets
+  field_include_due_soon: Offene Tickets, die bald fällig sind
   field_due_soon_days: "Bald fällig innerhalb von (Tagen)"
-  field_include_starting_soon: "Offene Issues mit baldigem Startdatum"
+  field_include_starting_soon: Offene Tickets mit baldigem Startdatum
   field_starting_soon_days: "Startdatum innerhalb von (Tagen)"
-  field_include_recently_updated: "Kürzlich aktualisierte Issues einbeziehen"
+  field_include_recently_updated: Kürzlich aktualisierte Tickets einbeziehen
   field_recently_updated_days: "Aktualisiert innerhalb von (Tagen)"
-  field_include_recently_created: "Kürzlich erstellte Issues einbeziehen"
+  field_include_recently_created: Kürzlich erstellte Tickets einbeziehen
   field_recently_created_days: "Erstellt innerhalb von (Tagen)"
   field_filter_assigned_to_recipient: "Nur dem Empfänger zugewiesen"
   field_filter_watched_by_recipient: "Nur vom Empfänger beobachtet"
   field_filter_authored_by_recipient: "Nur vom Empfänger erstellt"
-  field_filter_unassigned: "Nur nicht zugewiesene Issues"
+  field_filter_unassigned: Nur nicht zugewiesene Tickets
   field_recipient_modes: "Empfänger"
   text_email_recipient_not_sent: "wird nicht gesendet: Empfängersuche per E-Mail-Adresse ist deaktiviert"
-  field_group_by: "Issues gruppieren nach"
-  field_send_empty: "Senden, auch wenn keine Issues übereinstimmen"
+  field_group_by: Tickets gruppieren nach
+  field_send_empty: Senden, auch wenn keine Tickets übereinstimmen
   field_email_subject: "E-Mail-Betreff (optional)"
   field_email_intro: "E-Mail-Einleitungstext (optional)"
   field_grace_window_hours: "Kulanzfenster (Stunden)"
@@ -98,8 +98,8 @@ de:
   recipient_mode_project_members: "Alle Projektmitglieder"
   recipient_mode_role: "Mitglieder mit Rolle:"
   recipient_mode_assignees: "Zugewiesene Benutzer"
-  recipient_mode_authors: "Issue-Autoren"
-  recipient_mode_watchers: "Issue-Beobachter"
+  recipient_mode_authors: Ticket-Autoren
+  recipient_mode_watchers: Ticket-Beobachter
   recipient_mode_users: "Bestimmte Benutzer:"
 
   group_by_none: "Keine Gruppierung"
@@ -143,15 +143,15 @@ de:
   text_digest_rule_delete_confirm: "Möchten Sie die Digest-Regel '%{name}' wirklich löschen? Die gesamte Ausführungshistorie wird ebenfalls gelöscht."
 
   hint_schedule: "Der Digest wird zur angegebenen Zeit an den geplanten Tagen gesendet."
-  hint_query: "Schränkt den gesamten Digest auf Issues ein, die der gespeicherten Abfrage entsprechen — zusätzlich (UND) zu den Optionen unten angewendet. Die Abfrage muss öffentlich sein oder zu diesem Projekt gehören."
-  hint_filters: "Jede angekreuzte Option fügt ihre passenden Issues zum Digest hinzu (ODER-Logik). 'Überfällig' und 'Bald fällig' beschränken bereits auf offene Issues — Sie müssen 'Offene Issues' nicht zusätzlich ankreuzen. Nichts ankreuzen, um alle Projekt-Issues einzubeziehen."
-  hint_recipients: "Empfängermodi werden kombiniert (ein Benutzer, der zu einem der ausgewählten Modi passt, wird einbezogen). Jeder Empfänger erhält eine personalisierte E-Mail mit nur den Issues, die er sehen darf."
-  hint_send_empty: "Wenn aktiviert, wird eine E-Mail gesendet, auch wenn keine Issues den konfigurierten Filtern entsprechen. Achtung: In Kombination mit einem breiten Empfängermodus (z. B. alle Projektmitglieder) und einem Personalisierungsfilter kann dadurch ein leerer Digest an jeden Empfänger gesendet werden."
+  hint_query: Schränkt den gesamten Digest auf Tickets ein, die der gespeicherten Abfrage entsprechen — zusätzlich (UND) zu den Optionen unten angewendet. Die Abfrage muss öffentlich sein oder zu diesem Projekt gehören.
+  hint_filters: Jede angekreuzte Option fügt ihre passenden Tickets zum Digest hinzu (ODER-Logik). 'Überfällig' und 'Bald fällig' beschränken bereits auf offene Tickets — Sie müssen 'Offene Tickets' nicht zusätzlich ankreuzen. Nichts ankreuzen, um alle Projekt-Tickets einzubeziehen.
+  hint_recipients: Empfängermodi werden kombiniert (ein Benutzer, der zu einem der ausgewählten Modi passt, wird einbezogen). Jeder Empfänger erhält eine personalisierte E-Mail mit nur den Tickets, die er sehen darf.
+  hint_send_empty: "Wenn aktiviert, wird eine E-Mail gesendet, auch wenn keine Tickets den konfigurierten Filtern entsprechen. Achtung: In Kombination mit einem breiten Empfängermodus (z. B. alle Projektmitglieder) und einem Personalisierungsfilter kann dadurch ein leerer Digest an jeden Empfänger gesendet werden."
   hint_email_subject: "Unterstützt Token: {project}, {date}, {rule_name}, {issues_count}. Leer lassen, um den Standardbetreff zu verwenden."
   hint_email_intro: "Unterstützt dieselbe Textformatierung wie Wiki-Seiten."
-  hint_max_issues: "Hinweis: Der Digest enthält maximal %{max} Issues pro E-Mail (global konfiguriert)."
+  hint_max_issues: "Hinweis: Der Digest enthält maximal %{max} Tickets pro E-Mail (global konfiguriert)."
   label_personalization: "Personalisierung"
-  text_no_active_filters: "Keine (alle Projekt-Issues einbezogen)"
+  text_no_active_filters: Keine (alle Projekt-Tickets einbezogen)
   filter_due_soon_summary: "Bald fällig innerhalb von %{days} Tagen"
   filter_starting_soon_summary: "Startdatum innerhalb von %{days} Tagen"
   filter_recently_updated_summary: "Aktualisiert innerhalb von %{days} Tagen"
@@ -163,12 +163,12 @@ de:
   hint_interval_time_window: "Nur innerhalb dieses Zeitraums auslösen (24-Stunden-Format HH:MM). Beide leer lassen für den ganzen Tag."
   hint_interval_days_filter: "Nur an diesen Wochentagen auslösen. Alle abgewählt bedeutet: täglich."
   hint_subdaily_cron: "Die Häufigkeit hängt davon ab, wie oft der Cron-Task digest:send ausgeführt wird."
-  hint_since_last_run: "Beschränkt den Digest auf Issues, die seit der letzten erfolgreichen Ausführung erstellt und/oder aktualisiert wurden. Beide aktivieren, um alles Neue oder Geänderte einzubeziehen. Nützlich für Benachrichtigungen bei Änderungen. Wenn zusätzlich 'Senden, auch wenn keine Issues passen' aktiviert ist, erhalten Sie bei jeder Ausführung eine E-Mail, auch wenn sich nichts geändert hat."
-  hint_recipient_relationship_modes: "Diese Modi wählen Empfänger aus den passenden Issues und beschränken die Übersicht jedes Empfängers auf die Issues, in denen er Bearbeiter, Autor bzw. Beobachter ist. Wer zusätzlich über einen breiten Modus (z. B. alle Projektmitglieder) ausgewählt ist, erhält stattdessen die vollständige Liste."
-  label_filter_group_match: "Issues einbeziehen, die einer dieser Bedingungen entsprechen"
-  label_filter_group_narrow: "Anschließend die gefundenen Issues einschränken"
-  hint_personalization: "Diese schränken die Liste jedes Empfängers auf seine eigenen Issues ein. Sie wirken zusätzlich zu den Empfängermodi; die Modi Zugewiesene/Autoren/Beobachter schränken bereits selbst ein, daher werden diese vor allem bei breiten Modi wie 'Alle Projektmitglieder' benötigt."
-  hint_filter_unassigned: "Behält nur Issues ohne Zuweisung. Ein einer Gruppe zugewiesenes Issue gilt als zugewiesen. Nicht kombinierbar mit dem Empfängermodus 'Zugewiesene Benutzer' oder 'Nur dem Empfänger zugewiesen'."
+  hint_since_last_run: Beschränkt den Digest auf Tickets, die seit der letzten erfolgreichen Ausführung erstellt und/oder aktualisiert wurden. Beide aktivieren, um alles Neue oder Geänderte einzubeziehen. Nützlich für Benachrichtigungen bei Änderungen. Wenn zusätzlich 'Senden, auch wenn keine Tickets passen' aktiviert ist, erhalten Sie bei jeder Ausführung eine E-Mail, auch wenn sich nichts geändert hat.
+  hint_recipient_relationship_modes: Diese Modi wählen Empfänger aus den passenden Tickets und beschränken die Übersicht jedes Empfängers auf die Tickets, in denen er Bearbeiter, Autor bzw. Beobachter ist. Wer zusätzlich über einen breiten Modus (z. B. alle Projektmitglieder) ausgewählt ist, erhält stattdessen die vollständige Liste.
+  label_filter_group_match: Tickets einbeziehen, die einer dieser Bedingungen entsprechen
+  label_filter_group_narrow: Anschließend die gefundenen Tickets einschränken
+  hint_personalization: Diese schränken die Liste jedes Empfängers auf seine eigenen Tickets ein. Sie wirken zusätzlich zu den Empfängermodi; die Modi Zugewiesene/Autoren/Beobachter schränken bereits selbst ein, daher werden diese vor allem bei breiten Modi wie 'Alle Projektmitglieder' benötigt.
+  hint_filter_unassigned: Behält nur Tickets ohne Zuweisung. Ein einer Gruppe zugewiesenes Ticket gilt als zugewiesen. Nicht kombinierbar mit dem Empfängermodus 'Zugewiesene Benutzer' oder 'Nur dem Empfänger zugewiesen'.
   hint_timezone: "Zeitzone zur Interpretation der Sendezeit und Zeitfenster. Standardmäßig wird die globale Redmine-Zeitzone verwendet."
   warning_query_missing: "Warnung: Die gespeicherte Abfrage #%{id} existiert nicht mehr. Der Abfragefilter wird übersprungen, bis die Regel aktualisiert wird."
   warning_query_missing_short: "Abfrage #%{id} gelöscht"
@@ -181,25 +181,25 @@ de:
   hint_digest_preview: "Simulierter Lauf für die aktuelle Konfiguration. Es werden keine E-Mails gesendet und nichts gespeichert."
   text_digest_preview_recipients: "%{count} Empfänger würden diesen Digest erhalten:"
   text_digest_preview_no_recipients: "Keine Empfänger würden diesen Digest erhalten."
-  digest_preview_would_send: "Würde %{count} Issue(s) senden"
-  digest_preview_would_skip: "Würde überspringen (0 Issues)"
+  digest_preview_would_send: Würde %{count} Ticket(s) senden
+  digest_preview_would_skip: Würde überspringen (0 Tickets)
   digest_preview_would_fail: "Würde fehlschlagen (gespeicherte Abfrage unbrauchbar)"
   label_digest_preview_recipient: "Empfänger"
   label_digest_preview_outcome: "Ergebnis"
 
-  field_overdue_min_days: "Overdue for at least N days:"
+  field_overdue_min_days: "Überfällig seit mindestens N Tagen:"
   placeholder_overdue_min_days: "any"
-  filter_overdue_since_summary: "Overdue for at least %{days} days"
-  hint_overdue_min_days: "Optional: only include overdue issues that have been overdue for at least this many days. Leave blank to include all overdue issues."
+  filter_overdue_since_summary: Überfällig seit mindestens %{days} Tagen
+  hint_overdue_min_days: "Optional: nur Tickets einbeziehen, die seit mindestens dieser Anzahl Tage überfällig sind. Leer lassen, um alle überfälligen Tickets einzubeziehen."
   field_recipient_email_addresses: "Specific email addresses"
-  hint_recipient_email_addresses: "Enter one email address per line. Only Redmine users with that email address and project access will receive the digest."
+  hint_recipient_email_addresses: Geben Sie eine E-Mail-Adresse pro Zeile ein. Nur Redmine-Benutzer mit dieser E-Mail-Adresse und Zugriff auf das Projekt erhalten den Digest.
   label_public: "Public"
   label_mine: "Mine"
   aria_rule_status: "Status: %{label}"
   aria_run_status: "Ausführungsstatus: %{label}"
   redmine_mail_digest:
     settings:
-      max_issues_per_email: "Maximale Issues pro E-Mail"
+      max_issues_per_email: Maximale Tickets pro E-Mail
       run_history_retention_days: "Aufbewahrungsdauer der Ausführungshistorie (Tage)"
       allow_external_recipients: "Empfängersuche per E-Mail-Adresse erlauben"
       allow_external_recipients_note: "Wenn aktiviert, erscheint das Feld «Bestimmte E-Mail-Adressen» in den Digest-Regelformularen. Adressen werden registrierten Redmine-Benutzern mit Projektzugang zugeordnet; externe Nicht-Benutzer-Adressen erhalten keine E-Mail. Wenn deaktiviert, erhalten bereits in Regeln gespeicherte Adressen keine E-Mail."
@@ -210,11 +210,11 @@ de:
       subject_default: "[%{project}] %{rule_name} — %{date}"
       heading: "%{project} — %{rule_name}"
       date_label: "Datum"
-      issues_summary: "%{count} Issue(s) entsprechen Ihrem Digest."
-      no_issues: "Keine Issues entsprachen diesem Digest."
-      issues_truncated: "Die ersten %{shown} von %{total} Issues werden angezeigt."
-      view_all_issues: "Alle Issues anzeigen"
-      group_header: "%{label}: %{name} (%{count} Issue(s))"
+      issues_summary: "%{count} Ticket(s) entsprechen Ihrem Digest."
+      no_issues: Keine Tickets entsprachen diesem Digest.
+      issues_truncated: Die ersten %{shown} von %{total} Tickets werden angezeigt.
+      view_all_issues: Alle Tickets anzeigen
+      group_header: "%{label}: %{name} (%{count} Ticket(s))"
       column_id: "#"
       column_tracker: "Tracker"
       column_subject: "Betreff"

@@ -21,7 +21,7 @@ es:
   field_last_success_at: "Último envío exitoso"
   text_run_history_truncated: "Mostrando las %{shown} ejecuciones más recientes de %{total}."
   label_show_all_runs: "Mostrar todas (hasta %{max})"
-  label_issue_digest_settings: "Ajustes de resumen de incidencias"
+  label_issue_digest_settings: Ajustes de resumen de peticiones
 
   schedule_desc_daily: "Diariamente a las %{time} %{tz}"
   schedule_desc_weekdays: "El %{days} a las %{time} %{tz}"
@@ -44,26 +44,26 @@ es:
   field_start_on: "Fecha de inicio"
   field_end_on: "Fecha de fin"
   field_query_id: "Basado en consulta guardada"
-  field_include_subprojects: "Incluir incidencias de subproyectos"
-  field_include_open: "Incluir incidencias abiertas"
-  field_include_closed: "Incluir incidencias cerradas"
-  field_include_overdue: "Overdue open issues"
-  field_include_due_soon: "Open issues due soon"
+  field_include_subprojects: Incluir peticiones de subproyectos
+  field_include_open: Incluir peticiones abiertas
+  field_include_closed: Incluir peticiones cerradas
+  field_include_overdue: Peticiones abiertas vencidas
+  field_include_due_soon: Peticiones abiertas próximas a vencer
   field_due_soon_days: "Próximas a vencer en (días)"
-  field_include_starting_soon: "Incidencias abiertas próximas a comenzar"
+  field_include_starting_soon: Peticiones abiertas próximas a comenzar
   field_starting_soon_days: "Próximas a comenzar en (días)"
-  field_include_recently_updated: "Incluir incidencias actualizadas recientemente"
+  field_include_recently_updated: Incluir peticiones actualizadas recientemente
   field_recently_updated_days: "Actualizado en (días)"
-  field_include_recently_created: "Incluir incidencias creadas recientemente"
+  field_include_recently_created: Incluir peticiones creadas recientemente
   field_recently_created_days: "Creado en (días)"
   field_filter_assigned_to_recipient: "Solo asignadas al destinatario"
   field_filter_watched_by_recipient: "Solo seguidas por el destinatario"
   field_filter_authored_by_recipient: "Solo creadas por el destinatario"
-  field_filter_unassigned: "Solo incidencias sin asignar"
+  field_filter_unassigned: Solo peticiones sin asignar
   field_recipient_modes: "Destinatarios"
   text_email_recipient_not_sent: "no se envía: la búsqueda de destinatarios por correo está desactivada"
-  field_group_by: "Agrupar incidencias por"
-  field_send_empty: "Enviar aunque no coincidan incidencias"
+  field_group_by: Agrupar peticiones por
+  field_send_empty: Enviar aunque no coincidan peticiones
   field_email_subject: "Asunto del correo (opcional)"
   field_email_intro: "Texto de introducción del correo (opcional)"
   field_grace_window_hours: "Ventana de gracia (horas)"
@@ -98,8 +98,8 @@ es:
   recipient_mode_project_members: "Todos los miembros del proyecto"
   recipient_mode_role: "Miembros con rol:"
   recipient_mode_assignees: "Usuarios asignados"
-  recipient_mode_authors: "Autores de incidencias"
-  recipient_mode_watchers: "Observadores de incidencias"
+  recipient_mode_authors: Autores de peticiones
+  recipient_mode_watchers: Seguidores de peticiones
   recipient_mode_users: "Usuarios específicos:"
 
   group_by_none: "Sin agrupación"
@@ -143,15 +143,15 @@ es:
   text_digest_rule_delete_confirm: "¿Está seguro de que desea eliminar la regla de resumen '%{name}'? Todo el historial de ejecuciones también será eliminado."
 
   hint_schedule: "El resumen se enviará a la hora especificada, en los días programados."
-  hint_query: "Restringe todo el resumen a las incidencias que coincidan con la consulta guardada, aplicada con Y además de las opciones de abajo. La consulta debe ser pública o pertenecer a este proyecto."
-  hint_filters: "Cada opción marcada añade sus incidencias coincidentes al resumen (lógica O). 'Vencidas' y 'Próximas a vencer' ya se limitan a incidencias abiertas — no necesita marcar también 'Incidencias abiertas'. No marcar nada para incluir todas las incidencias del proyecto."
-  hint_recipients: "Los modos de destinatarios se combinan (se incluye a un usuario que coincida con cualquiera de los modos seleccionados). Cada destinatario recibe un correo personalizado con solo las incidencias que tiene permiso para ver."
-  hint_send_empty: "Si se marca, se envía un correo incluso cuando ninguna incidencia coincide con los filtros configurados. Atención: con un modo de destinatarios amplio (p. ej. todos los miembros del proyecto) y un filtro de personalización, esto puede enviar un resumen vacío a cada destinatario."
+  hint_query: Restringe todo el resumen a las peticiones que coincidan con la consulta guardada, aplicada con Y además de las opciones de abajo. La consulta debe ser pública o pertenecer a este proyecto.
+  hint_filters: Cada opción marcada añade sus peticiones coincidentes al resumen (lógica O). 'Vencidas' y 'Próximas a vencer' ya se limitan a peticiones abiertas — no necesita marcar también 'Peticiones abiertas'. No marcar nada para incluir todas las peticiones del proyecto.
+  hint_recipients: Los modos de destinatarios se combinan (se incluye a un usuario que coincida con cualquiera de los modos seleccionados). Cada destinatario recibe un correo personalizado con solo las peticiones que tiene permiso para ver.
+  hint_send_empty: "Si se marca, se envía un correo incluso cuando ninguna petición coincide con los filtros configurados. Atención: con un modo de destinatarios amplio (p. ej. todos los miembros del proyecto) y un filtro de personalización, esto puede enviar un resumen vacío a cada destinatario."
   hint_email_subject: "Admite tokens: {project}, {date}, {rule_name}, {issues_count}. Dejar en blanco para usar el asunto predeterminado."
   hint_email_intro: "Admite el mismo formato de texto que las páginas wiki."
-  hint_max_issues: "Nota: el resumen incluirá como máximo %{max} incidencias por correo (configurado globalmente)."
+  hint_max_issues: "Nota: el resumen incluirá como máximo %{max} peticiones por correo (configurado globalmente)."
   label_personalization: "Personalización"
-  text_no_active_filters: "Ninguno (todas las incidencias del proyecto incluidas)"
+  text_no_active_filters: Ninguno (todas las peticiones del proyecto incluidas)
   filter_due_soon_summary: "Próxima a vencer en %{days} días"
   filter_starting_soon_summary: "Próxima a comenzar en %{days} días"
   filter_recently_updated_summary: "Actualizado en %{days} días"
@@ -163,12 +163,12 @@ es:
   hint_interval_time_window: "Solo activar en este rango horario (HH:MM, formato 24h). Dejar ambos vacíos para todo el día."
   hint_interval_days_filter: "Solo activar en estos días de la semana. Dejar todo sin marcar significa todos los días."
   hint_subdaily_cron: "La frecuencia depende de la frecuencia de ejecución del cron digest:send."
-  hint_since_last_run: "Limita el digest a incidencias creadas o actualizadas después de la última ejecución exitosa. Marca ambas para incluir cualquier cosa nueva o modificada. Útil para flujos de alerta ante cambios. Si también está activado 'Enviar aunque no haya incidencias', recibirás un correo en cada ejecución, incluso cuando no haya cambios."
-  hint_recipient_relationship_modes: "Estos modos eligen destinatarios entre las incidencias coincidentes y limitan el resumen de cada uno a las incidencias en las que es, respectivamente, el asignado, el autor o el seguidor. Un usuario seleccionado además mediante un modo amplio (p. ej., todos los miembros del proyecto) recibe en cambio la lista completa."
-  label_filter_group_match: "Incluir incidencias que coincidan con cualquiera de estas"
-  label_filter_group_narrow: "Luego acotar las incidencias encontradas"
-  hint_personalization: "Estas acotan la lista de cada destinatario a sus propias incidencias. Se aplican además de los modos de destinatarios; los modos Asignados / Autores / Seguidores ya se acotan por sí mismos, por lo que las necesitará sobre todo con modos amplios como 'Todos los miembros del proyecto'."
-  hint_filter_unassigned: "Conserva solo las incidencias sin asignar. Una incidencia asignada a un grupo cuenta como asignada. No se puede combinar con el modo de destinatario 'Usuarios asignados' ni con 'Solo asignadas al destinatario'."
+  hint_since_last_run: Limita el digest a peticiones creadas o actualizadas después de la última ejecución exitosa. Marca ambas para incluir cualquier cosa nueva o modificada. Útil para flujos de alerta ante cambios. Si también está activado 'Enviar aunque no haya peticiones', recibirás un correo en cada ejecución, incluso cuando no haya cambios.
+  hint_recipient_relationship_modes: Estos modos eligen destinatarios entre las peticiones coincidentes y limitan el resumen de cada uno a las peticiones en las que es, respectivamente, el asignado, el autor o el seguidor. Un usuario seleccionado además mediante un modo amplio (p. ej., todos los miembros del proyecto) recibe en cambio la lista completa.
+  label_filter_group_match: Incluir peticiones que coincidan con cualquiera de estas
+  label_filter_group_narrow: Luego acotar las peticiones encontradas
+  hint_personalization: Estas acotan la lista de cada destinatario a sus propias peticiones. Se aplican además de los modos de destinatarios; los modos Asignados / Autores / Seguidores ya se acotan por sí mismos, por lo que las necesitará sobre todo con modos amplios como 'Todos los miembros del proyecto'.
+  hint_filter_unassigned: Conserva solo las peticiones sin asignar. Una petición asignada a un grupo cuenta como asignada. No se puede combinar con el modo de destinatario 'Usuarios asignados' ni con 'Solo asignadas al destinatario'.
   hint_timezone: "Zona horaria para interpretar la hora de envío y las ventanas de tiempo. Por defecto, la zona horaria global de Redmine."
   warning_query_missing: "Advertencia: la consulta guardada #%{id} ya no existe. El filtro de consulta se omitirá hasta que se actualice la regla."
   warning_query_missing_short: "Consulta #%{id} eliminada"
@@ -181,25 +181,25 @@ es:
   hint_digest_preview: "Ejecución simulada para la configuración actual. No se envían correos ni se guarda nada."
   text_digest_preview_recipients: "%{count} destinatario(s) recibirían este digest:"
   text_digest_preview_no_recipients: "Ningún destinatario recibiría este digest."
-  digest_preview_would_send: "Enviaría %{count} incidencia(s)"
-  digest_preview_would_skip: "Omitiría (0 incidencias)"
+  digest_preview_would_send: Enviaría %{count} petición(es)
+  digest_preview_would_skip: Omitiría (0 peticiones)
   digest_preview_would_fail: "Fallaría (consulta guardada inutilizable)"
   label_digest_preview_recipient: "Destinatario"
   label_digest_preview_outcome: "Resultado"
 
-  field_overdue_min_days: "Overdue for at least N days:"
+  field_overdue_min_days: "Vencidas desde hace al menos N días:"
   placeholder_overdue_min_days: "any"
-  filter_overdue_since_summary: "Overdue for at least %{days} days"
-  hint_overdue_min_days: "Optional: only include overdue issues that have been overdue for at least this many days. Leave blank to include all overdue issues."
+  filter_overdue_since_summary: Vencidas desde hace al menos %{days} días
+  hint_overdue_min_days: "Opcional: incluir solo las peticiones vencidas desde hace al menos este número de días. Dejar en blanco para incluir todas las peticiones vencidas."
   field_recipient_email_addresses: "Specific email addresses"
-  hint_recipient_email_addresses: "Enter one email address per line. Only Redmine users with that email address and project access will receive the digest."
+  hint_recipient_email_addresses: Introduzca una dirección de correo por línea. Solo los usuarios de Redmine con esa dirección de correo y acceso al proyecto recibirán el resumen.
   label_public: "Public"
   label_mine: "Mine"
   aria_rule_status: "Estado: %{label}"
   aria_run_status: "Estado de ejecución: %{label}"
   redmine_mail_digest:
     settings:
-      max_issues_per_email: "Máximo de incidencias por correo"
+      max_issues_per_email: Máximo de peticiones por correo
       run_history_retention_days: "Retención del historial de ejecuciones (días)"
       allow_external_recipients: "Permitir búsqueda de destinatarios por correo"
       allow_external_recipients_note: "Cuando está habilitado, aparece el campo «Direcciones de correo electrónico» en los formularios de reglas de digest. Las direcciones se resuelven a usuarios registrados de Redmine con acceso al proyecto; las direcciones externas sin usuario no reciben correo. Si está desactivado, las direcciones ya guardadas en las reglas no reciben correo."
@@ -210,11 +210,11 @@ es:
       subject_default: "[%{project}] %{rule_name} — %{date}"
       heading: "%{project} — %{rule_name}"
       date_label: "Fecha"
-      issues_summary: "%{count} incidencia(s) coinciden con su resumen."
-      no_issues: "Ninguna incidencia coincidió con este resumen."
-      issues_truncated: "Mostrando las %{shown} primeras incidencias de %{total}."
-      view_all_issues: "Ver todas las incidencias"
-      group_header: "%{label}: %{name} (%{count} incidencia(s))"
+      issues_summary: "%{count} petición(es) coinciden con su resumen."
+      no_issues: Ninguna petición coincidió con este resumen.
+      issues_truncated: Mostrando las %{shown} primeras peticiones de %{total}.
+      view_all_issues: Ver todas las peticiones
+      group_header: "%{label}: %{name} (%{count} petición(es))"
       column_id: "#"
       column_tracker: "Tracker"
       column_subject: "Asunto"

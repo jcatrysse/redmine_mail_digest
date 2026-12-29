@@ -25,6 +25,13 @@ RSpec.describe 'the locale files' do
     end
   end
 
+  # Words that are not the term of Redmine, or not the term the other texts use
+  { 'fr' => /\bissues?\b|overdue/i, 'de' => /\bIssues?\b|overdue/i, 'es' => /incidencia|overdue/i }.each do |locale, words|
+    it "uses one word for every term in #{locale}" do
+      expect(texts(locale).select { |_, text| text.match?(words) }).to eq({})
+    end
+  end
+
   it 'has a text for the module and its permissions' do
     keys = %w[permission_view_digest_rules permission_manage_digest_rules project_module_issue_digest]
 
