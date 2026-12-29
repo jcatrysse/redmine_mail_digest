@@ -243,3 +243,6 @@ de:
         invalid_day_of_month: "hat einen ungültigen Tag des Monats (1-28)"
         invalid_interval: "muss eine ganze Zahl ab 1 sein"
         filter_unassigned_conflict: "kann nicht mit dem Empfängermodus 'Zugewiesene Benutzer' oder 'Nur dem Empfänger zugewiesen' kombiniert werden"
+  permission_view_digest_rules: Digest-Regeln anzeigen
+  permission_manage_digest_rules: Digest-Regeln verwalten
+  project_module_issue_digest: Ticket-Digest

@@ -256,3 +256,6 @@ en:
         invalid_day_of_month: "has an invalid day of the month (1-28)"
         invalid_interval: "must be a whole number of 1 or more"
         filter_unassigned_conflict: "cannot be combined with the 'Assigned users' recipient mode or 'Only assigned to recipient'"
+  permission_view_digest_rules: View digest rules
+  permission_manage_digest_rules: Manage digest rules
+  project_module_issue_digest: Issue digest

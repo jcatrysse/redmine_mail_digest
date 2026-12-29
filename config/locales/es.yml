@@ -243,3 +243,6 @@ es:
         invalid_day_of_month: "tiene un día del mes no válido (1-28)"
         invalid_interval: "debe ser un número entero igual o mayor que 1"
         filter_unassigned_conflict: "no se puede combinar con el modo de destinatario 'Usuarios asignados' ni con 'Solo asignadas al destinatario'"
+  permission_view_digest_rules: Ver reglas de resumen
+  permission_manage_digest_rules: Administrar reglas de resumen
+  project_module_issue_digest: Resumen de peticiones

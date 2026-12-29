@@ -243,3 +243,6 @@ fr:
         invalid_day_of_month: "a un jour du mois invalide (1-28)"
         invalid_interval: "doit être un nombre entier supérieur ou égal à 1"
         filter_unassigned_conflict: "ne peut pas être combiné avec le mode de destinataires « Utilisateurs assignés » ou « Uniquement assigné au destinataire »"
+  permission_view_digest_rules: Voir les règles de digest
+  permission_manage_digest_rules: Gérer les règles de digest
+  project_module_issue_digest: Digest de demandes

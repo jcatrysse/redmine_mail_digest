@@ -243,3 +243,6 @@ nl:
         invalid_day_of_month: "heeft een ongeldige dag van de maand (1-28)"
         invalid_interval: "moet een geheel getal van 1 of meer zijn"
         filter_unassigned_conflict: "kan niet gecombineerd worden met de ontvangersmodus 'Toegewezen gebruikers' of 'Alleen toegewezen aan ontvanger'"
+  permission_view_digest_rules: Digest-regels bekijken
+  permission_manage_digest_rules: Digest-regels beheren
+  project_module_issue_digest: Issue-digest
