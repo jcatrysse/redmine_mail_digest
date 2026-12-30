@@ -43,6 +43,9 @@
   by redmine_issue_field_visibility, is left out.
 - Rule form: the send time shows hours and minutes only; Firefox also showed
   seconds and milliseconds.
+- Rule form: the timezone select shows the timezone the rule has. For a rule
+  stored with `UTC`, or with a zone Rails does not list, it showed the first
+  option, (UTC-12:00) International Date Line West, and saving kept that.
 - With redmine_view_issue_description, an issue whose page the recipient may not
   open is in the digest without a link: it led to a 403.
 - Digest Rules list: "No runs recorded yet" was unreadable (a block-level

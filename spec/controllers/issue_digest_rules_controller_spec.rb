@@ -166,6 +166,34 @@ RSpec.describe IssueDigestRulesController, type: :controller do
     end
   end
 
+  # A select without the stored value submits its first option, (UTC-12:00) International
+  # Date Line West, and moves the send time.
+  describe 'the timezone of a saved rule' do
+    def timezone_options
+      Nokogiri::HTML(response.body).css('#issue_digest_rule_timezone option')
+    end
+
+    # 'UTC' is the default of the column; Rails lists no Luxembourg.
+    %w[UTC Etc/UTC Europe/Brussels Europe/Luxembourg].each do |zone|
+      it "stays #{zone} when the form is saved again" do
+        rule = create(:issue_digest_rule, project: project, created_by: user, timezone: zone)
+        get :edit, params: { project_id: project.id, id: rule.id }
+        submitted = timezone_options.css('[selected]').last || timezone_options.first
+        patch :update, params: { project_id: project.id, id: rule.id,
+                                 issue_digest_rule: { timezone: submitted['value'] } }
+        expect(response).to have_http_status(:redirect)
+        expect(rule.reload.timezone).to eq(zone)
+      end
+    end
+
+    it 'offers UTC once' do
+      rule = create(:issue_digest_rule, project: project, created_by: user, timezone: 'UTC')
+      get :edit, params: { project_id: project.id, id: rule.id }
+      expect(timezone_options.map(&:text).grep(/\) UTC\z/).size).to eq(1)
+      expect(timezone_options.size).to eq(ActiveSupport::TimeZone.all.size)
+    end
+  end
+
   describe 'GET #edit — "Specific users" multiselect (regression)' do
     let!(:u1) { create(:user) }
     let!(:u2) { create(:user) }

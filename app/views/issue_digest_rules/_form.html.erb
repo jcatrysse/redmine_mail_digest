@@ -127,7 +127,7 @@
 
     <%# Timezone is always visible (used by all schedule types for send-time and time-window interpretation) %>
     <p>
-      <%= f.select :timezone, available_timezones, include_blank: false %>
+      <%= f.select :timezone, available_timezones(@rule.timezone), include_blank: false %>
       <em class="info"><%= l(:hint_timezone) %></em>
     </p>
 

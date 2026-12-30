@@ -127,14 +127,20 @@ module IssueDigest
       Role.givable
     end
 
-    def available_timezones
-      # Memoized per request: ActiveSupport::TimeZone.all builds and sorts the
-      # full zone list, which is wasted work if the form re-reads it.
+    # The options of the timezone select, with the rule's own zone among them as it is
+    # stored: 'UTC' is the option UTC (otherwise 'Etc/UTC'), and a zone Rails does not
+    # list is added. A select without the stored value would submit its first option.
+    def available_timezones(stored)
+      zones       = ActiveSupport::TimeZone.all
+      stored_zone = ActiveSupport::TimeZone[stored.to_s]
+      stored_name = stored_zone.tzinfo.name if stored_zone
+      zones += [stored_zone] if stored_zone && zones.none? { |tz| tz.tzinfo.name == stored_name }
+
       # Sorted by UTC offset (standard time) so the dropdown reads west→east.
-      @available_timezones ||=
-        ActiveSupport::TimeZone.all
-          .sort_by(&:utc_offset)
-          .map { |tz| ["(UTC#{tz.formatted_offset}) #{tz.name}", tz.tzinfo.name] }
+      zones.sort_by(&:utc_offset).map do |tz|
+        name = tz.tzinfo.name
+        ["(UTC#{tz.formatted_offset}) #{tz.name}", name == stored_name ? stored : name]
+      end
     end
 
     # Renders the native "+/-" toggle that sits next to the specific-users
