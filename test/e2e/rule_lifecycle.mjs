@@ -71,7 +71,7 @@ await t.page.click('.contextual a.icon-edit');
 await t.settle();
 t.check('open edit');
 const sendTime = await t.page.inputValue('#issue_digest_rule_send_time');
-if (!sendTime.startsWith('07:30')) t.problems.push(`edit: send time not kept (${sendTime})`);
+if (sendTime !== '07:30') t.problems.push(`edit: send time not kept (${sendTime})`);
 await t.page.selectOption('#issue_digest_rule_schedule_type', 'weekdays');
 for (const d of ['1', '5']) {
   await t.page.check(`.schedule-config[data-show-for=weekdays] input[value="${d}"]`);

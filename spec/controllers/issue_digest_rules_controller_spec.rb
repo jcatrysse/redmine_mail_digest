@@ -154,6 +154,18 @@ RSpec.describe IssueDigestRulesController, type: :controller do
     end
   end
 
+  # Firefox shows the seconds and milliseconds a time field carries in its value.
+  describe 'the send time field' do
+    it 'has hours and minutes only, for a new and for a saved rule' do
+      rule = create(:issue_digest_rule, project: project, created_by: user, send_time: '07:30:00')
+      values = [[:new, {}], [:edit, { id: rule.id }]].map do |action, params|
+        get action, params: { project_id: project.id }.merge(params)
+        Nokogiri::HTML(response.body).at_css('input#issue_digest_rule_send_time')['value']
+      end
+      expect(values).to eq(%w[08:00 07:30])
+    end
+  end
+
   describe 'GET #edit — "Specific users" multiselect (regression)' do
     let!(:u1) { create(:user) }
     let!(:u2) { create(:user) }

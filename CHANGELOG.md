@@ -41,6 +41,8 @@
 - A digest shows each recipient the fields of the issue page, also in its groups
   and order: a field switched off for the tracker, or hidden from the recipient
   by redmine_issue_field_visibility, is left out.
+- Rule form: the send time shows hours and minutes only; Firefox also showed
+  seconds and milliseconds.
 - With redmine_view_issue_description, an issue whose page the recipient may not
   open is in the digest without a link: it led to a 403.
 - Digest Rules list: "No runs recorded yet" was unreadable (a block-level

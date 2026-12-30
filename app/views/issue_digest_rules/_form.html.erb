@@ -133,7 +133,7 @@
 
     <div class="schedule-send-time">
       <p>
-        <%= f.time_field :send_time %>
+        <%= f.time_field :send_time, include_seconds: false %>
         <em class="info"><%= l(:hint_send_time) %></em>
       </p>
     </div>
