@@ -46,10 +46,10 @@
               <th><%= I18n.t('redmine_mail_digest.mailer.column_tracker') %></th>
               <th><%= I18n.t('redmine_mail_digest.mailer.column_subject') %></th>
               <th><%= I18n.t('redmine_mail_digest.mailer.column_status') %></th>
-              <th><%= I18n.t('redmine_mail_digest.mailer.column_priority') %></th>
-              <th><%= I18n.t('redmine_mail_digest.mailer.column_assignee') %></th>
-              <th><%= I18n.t('redmine_mail_digest.mailer.column_start_date') %></th>
-              <th><%= I18n.t('redmine_mail_digest.mailer.column_due_date') %></th>
+              <% if digest_column?('priority_id') %><th><%= I18n.t('redmine_mail_digest.mailer.column_priority') %></th><% end %>
+              <% if digest_column?('assigned_to_id') %><th><%= I18n.t('redmine_mail_digest.mailer.column_assignee') %></th><% end %>
+              <% if digest_column?('start_date') %><th><%= I18n.t('redmine_mail_digest.mailer.column_start_date') %></th><% end %>
+              <% if digest_column?('due_date') %><th><%= I18n.t('redmine_mail_digest.mailer.column_due_date') %></th><% end %>
               <th><%= I18n.t('redmine_mail_digest.mailer.column_updated') %></th>
             </tr>
           </thead>
@@ -68,10 +68,10 @@
             <th><%= I18n.t('redmine_mail_digest.mailer.column_tracker') %></th>
             <th><%= I18n.t('redmine_mail_digest.mailer.column_subject') %></th>
             <th><%= I18n.t('redmine_mail_digest.mailer.column_status') %></th>
-            <th><%= I18n.t('redmine_mail_digest.mailer.column_priority') %></th>
-            <th><%= I18n.t('redmine_mail_digest.mailer.column_assignee') %></th>
-            <th><%= I18n.t('redmine_mail_digest.mailer.column_start_date') %></th>
-            <th><%= I18n.t('redmine_mail_digest.mailer.column_due_date') %></th>
+            <% if digest_column?('priority_id') %><th><%= I18n.t('redmine_mail_digest.mailer.column_priority') %></th><% end %>
+            <% if digest_column?('assigned_to_id') %><th><%= I18n.t('redmine_mail_digest.mailer.column_assignee') %></th><% end %>
+            <% if digest_column?('start_date') %><th><%= I18n.t('redmine_mail_digest.mailer.column_start_date') %></th><% end %>
+            <% if digest_column?('due_date') %><th><%= I18n.t('redmine_mail_digest.mailer.column_due_date') %></th><% end %>
             <th><%= I18n.t('redmine_mail_digest.mailer.column_updated') %></th>
           </tr>
         </thead>

@@ -43,6 +43,14 @@ class IssueDigestMailer < ActionMailer::Base
       !issue.respond_to?(:detail_access_granted?) || issue.detail_access_granted?(user)
     end
 
+    def digest_field_hidden?(issue, field)
+      IssueDigest::FieldVisibility.hidden?(issue, field, @user)
+    end
+
+    def digest_column?(field)
+      @hidden_columns.exclude?(field)
+    end
+
     def digest_settings_url
       "#{base_url}/projects/#{@project.identifier}/settings?tab=digest_rules"
     end
@@ -129,6 +137,10 @@ class IssueDigestMailer < ActionMailer::Base
     @total_issues_count = nil
     @project        = rule.project
     @date           = Date.current
+    # A column that no issue of the digest shows to the recipient is left out.
+    @hidden_columns = %w[priority_id assigned_to_id start_date due_date].select do |field|
+      @issues.any? && @issues.all? { |issue| digest_field_hidden?(issue, field) }
+    end
 
     mail(
       to: user.mail,

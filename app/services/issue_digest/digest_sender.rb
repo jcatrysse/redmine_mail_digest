@@ -20,6 +20,12 @@ module IssueDigest
     MIN_MAX_ISSUES_PER_EMAIL = 1
     MAX_MAX_ISSUES_PER_EMAIL = 5000
 
+    # The issue field a digest is grouped by, where it can be hidden.
+    GROUP_FIELDS = {
+      'assignee' => 'assigned_to_id', 'priority' => 'priority_id',
+      'version' => 'fixed_version_id', 'category' => 'category_id'
+    }.freeze
+
     attr_reader :rule
 
     def initialize(rule, dry_run: false, trigger: nil, schedule_key: nil, emit_stdout: true)
@@ -170,7 +176,7 @@ module IssueDigest
 
       begin
         ::I18n.with_locale(mail_locale(user)) do
-          grouped_issues = group_issues(issues, @rule.group_by)
+          grouped_issues = group_issues(issues, @rule.group_by, user)
           IssueDigestMailer.digest_email(@rule, user, issues, grouped_issues).deliver_now
         end
         recorder.record_delivery(user, 'sent', issues_count: issues_count, sent_at: Time.current)
@@ -202,12 +208,17 @@ module IssueDigest
       ActiveRecord::Associations::Preloader.new(records: issues, associations: [:project, :watcher_users]).call
     end
 
-    # Returns nil for group_by='none'; otherwise returns a hash {label => [issues]}.
-    def group_issues(issues, group_by)
+    # Returns nil for group_by='none', or when the field is hidden for the recipient in
+    # every issue; otherwise returns a hash {label => [issues]}.
+    def group_issues(issues, group_by, user)
       return nil if group_by.blank? || group_by == 'none'
       return nil unless IssueDigestRule::GROUP_BY_OPTIONS.include?(group_by)
 
-      issues.group_by { |issue| group_label(issue, group_by) }
+      field = GROUP_FIELDS[group_by]
+      hidden = field ? issues.select { |issue| FieldVisibility.hidden?(issue, field, user) } : []
+      return nil if hidden.any? && hidden.size == issues.size
+
+      issues.group_by { |issue| hidden.include?(issue) ? "(#{l(:label_blank_value)})" : group_label(issue, group_by) }
     end
 
     def group_label(issue, group_by)

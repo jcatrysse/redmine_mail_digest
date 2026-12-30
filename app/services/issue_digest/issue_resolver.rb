@@ -62,7 +62,7 @@ module IssueDigest
       adapter = IssueDigest::QueryAdapter.new(@rule)
       scope   = adapter.apply_to(scope)
       @query_adapter_warning = adapter.warning
-      scope = scope.order(Arel.sql(portable_due_date_order_sql))
+      scope = scope.order(Arel.sql(portable_due_date_order_sql(shown_due_date_sql(scope))))
       scope
     end
 
@@ -175,12 +175,29 @@ module IssueDigest
       scope
     end
 
-    def portable_due_date_order_sql
-      table = Issue.table_name
+    # The due date, or NULL where the recipient does not see it. The project and
+    # the tracker decide that, so one issue of each pair is asked.
+    def shown_due_date_sql(scope)
+      due_date = "#{Issue.table_name}.due_date"
+      return due_date unless @user
+
+      ids = scope.group("#{Issue.table_name}.project_id", "#{Issue.table_name}.tracker_id").minimum(:id).values
+      hidden = Issue.where(id: ids).preload(:project, :tracker).select do |issue|
+        FieldVisibility.hidden?(issue, 'due_date', @user)
+      end
+      return due_date if hidden.empty?
+
+      pairs = hidden.map do |issue|
+        "(#{Issue.table_name}.project_id = #{issue.project_id} AND #{Issue.table_name}.tracker_id = #{issue.tracker_id})"
+      end
+      "CASE WHEN #{pairs.join(' OR ')} THEN NULL ELSE #{due_date} END"
+    end
+
+    def portable_due_date_order_sql(due_date = "#{Issue.table_name}.due_date")
       # `NULLS LAST` is PostgreSQL-specific. Ordering by the boolean IS NULL
       # expression first is supported by PostgreSQL, MySQL, and SQLite and keeps
       # undated issues after dated issues on every supported Redmine database.
-      "#{table}.due_date IS NULL ASC, #{table}.due_date ASC, #{table}.id ASC"
+      "#{due_date} IS NULL ASC, #{due_date} ASC, #{Issue.table_name}.id ASC"
     end
 
     def open_condition
